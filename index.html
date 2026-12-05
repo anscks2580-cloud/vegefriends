@@ -49,8 +49,10 @@ select,input[type=text]{width:100%;font:inherit;color:var(--fg);background:var(-
 .hint{font-size:12px;color:var(--muted);margin:0}
 .msg{font-size:13px;padding:9px 11px;border-radius:8px;background:var(--accent-soft)}
 .msg.err{background:#fbe3e3}
+.warnbox{font-size:12px;padding:8px 10px;border-radius:8px;background:#fff4d6;color:#7a5200;margin:0}
 .hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
 .hist li{display:flex;justify-content:space-between;gap:8px}
+.bookrow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .preview{min-width:0;display:flex;flex-direction:column;gap:12px}
 .pbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:var(--muted);font-size:12px}
 .banner{font-weight:600;color:var(--warn)}
@@ -72,6 +74,7 @@ dialog.imp .row2{margin-top:10px}
 .etools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-left:auto}
 .sbtn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:7px 11px;cursor:pointer}
 .sbtn.acc{border-color:var(--accent);color:var(--accent)}
+.sbtn.danger:hover{border-color:var(--up);color:var(--up)}
 .editor{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:auto;max-height:calc(100vh - 140px)}
 table.et{width:100%;border-collapse:collapse;font-size:13px}
 .et th{position:sticky;top:0;background:#eef3ec;font-size:12px;font-weight:700;color:var(--muted);padding:8px 6px;text-align:left;z-index:1;border-bottom:1px solid var(--line)}
@@ -92,68 +95,87 @@ table.et{width:100%;border-collapse:collapse;font-size:13px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--fg);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.2)}
 
 /* ================= 출력물 공통 ================= */
-.page{background:#fff;color:#111;font-family:'Pretendard','Malgun Gothic',sans-serif;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.08)}
-.ex{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:#9a6a00;background:#fff4d6;padding:1px 10px;border-radius:99px;z-index:3}
+.page{color:#2b2a22;font-family:'Pretendard','Malgun Gothic',sans-serif;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.08)}
 
-/* ================= 단가표 (사진 양식) 873×1000 ================= */
-.ps{--g:#1f7a22;--cat:#dcebd3;--ln:#2b2b2b;width:873px;height:1000px;padding:0;display:flex;flex-direction:column}
-.ps-head{position:relative;height:92px;flex:none}
-.ps-logo{position:absolute;left:17px;top:24px;width:52px}
-.ps-brand{position:absolute;left:90px;top:8px}
-.ps-brand b{display:block;font-family:'Roboto','Pretendard',sans-serif;font-size:27px;font-weight:600;color:var(--g);letter-spacing:-.025em;line-height:1.1}
-.ps-brand i{display:block;font-style:normal;font-size:8px;font-weight:600;color:var(--g);letter-spacing:.02em;margin-top:3px}
-.ps-brand small{display:block;font-size:8px;color:#333;line-height:1.5;margin-top:6px}
-.ps-info{position:absolute;left:470px;width:300px;top:13px;text-align:center;color:#222}
-.ps-info strong{display:block;font-size:11.5px;font-weight:600;letter-spacing:-.01em}
-.ps-info span{display:block;font-size:8.2px;line-height:1.45}
-.ps-info .tel{margin-top:4px;font-size:10px;font-weight:600;color:var(--g)}
-.ps-info .tel u{text-underline-offset:2px}
-.ps-qr{position:absolute;right:8px;top:12px;width:45px;text-align:center}
-.ps-qr .box{border:1.2px solid #2e9e3e;border-radius:5px;padding:3px;background:#fff}
-.ps-qr svg{display:block;width:100%;height:auto}
-.ps-qr span{display:block;font-size:6.5px;color:var(--g);font-weight:600;margin-top:3px;white-space:nowrap}
-.ps-date{position:absolute;right:3px;bottom:2px;font-size:11px;font-weight:500;color:#111}
-.ps-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;min-height:0}
-.ps-col{display:flex;flex-direction:column;border:1.3px solid var(--ln);min-height:0}
-.ps-cat{flex:none;height:20px;background:var(--cat);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;letter-spacing:-.01em}
-.ps-col>.ps-cat:not(:first-child){border-top:1px solid var(--ln)}
-.ps-sub{flex:none;height:16px;display:grid;grid-template-columns:62% 18% 20%;border-bottom:1px solid var(--ln);font-size:7.5px;color:#333}
-.ps-sub span{display:flex;align-items:center;justify-content:center}
-.ps-sub span+span,.ps-row span+span{border-left:1px solid var(--ln)}
-.ps-row{display:grid;grid-template-columns:62% 18% 20%;border-bottom:1px solid var(--ln);min-height:0;flex-basis:0}
-.ps-row:last-child{border-bottom:0}
-.ps-row span{display:flex;align-items:center;min-width:0;overflow:hidden}
-.ps-row .n{justify-content:center;text-align:center;font-size:11.8px;line-height:1.15;letter-spacing:-.01em}
-.ps-row .u{justify-content:center;text-align:center;font-size:8.2px;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
-.ps-row .p{justify-content:flex-end;padding-right:3px;font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
-.ps-row .p.t{font-size:11px;justify-content:center;padding-right:0}
-.ps.wchg .ps-sub,.ps.wchg .ps-row{grid-template-columns:50% 17% 20% 13%}
-.ps-row .c{justify-content:center;font-size:8.6px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
-.ps-row .c.up{color:#d42a2a} .ps-row .c.down{color:#1e5bd0} .ps-row .c.same{color:#9aa49a} .ps-row .c.new{color:#1f7a22}
-.ps-legend{position:absolute;right:120px;bottom:2px;font-size:8.5px;color:#555}
-.ps-legend b{font-weight:700} .ps-legend .u{color:#d42a2a} .ps-legend .d{color:#1e5bd0}
+/* ================= 공용 단가표 (새 디자인) 폭 1000px ================= */
+.pt{--g:#3f6a22;--g2:#2f4d1a;--leaf:#7f9a3c;--cream:#fbf6ea;--card:#fffbf2;--line:#e6dcc3;--brown:#6b4a1e;--rule:#ece6d6;
+  width:1000px;padding:22px;background:var(--cream)}
+.pt-head{position:relative;display:flex;height:168px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.pt-brand{position:relative;z-index:2;display:flex;align-items:center;gap:18px;padding:0 26px;flex:1;min-width:0}
+.pt-brand img{width:88px;height:auto;flex:none}
+.pt-brand small{display:block;font-size:13px;font-weight:700;color:#5b6b2f;letter-spacing:.02em}
+.pt-brand b{display:block;margin:2px 0 6px;font-size:46px;font-weight:800;color:var(--g2);letter-spacing:0;line-height:1.05}
+.pt-brand span{display:block;font-size:16px;color:#6b5a3a;letter-spacing:-.01em}
+.pt-art{position:absolute;right:0;top:0;width:470px;height:100%}
+.pt-art img{display:block;width:100%;height:100%}
+.pt-art::after{content:"";position:absolute;left:0;top:0;width:190px;height:100%;background:linear-gradient(90deg,#fffbf2 15%,rgba(255,251,242,0))}
+.pt-pill{position:absolute;z-index:3;right:22px;top:18px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:99px;padding:7px 18px;font-size:13px;font-weight:700;color:#4e5a2c;box-shadow:0 2px 6px rgba(80,60,20,.08)}
+.pt-contact{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.pt-order{display:flex;align-items:center;gap:10px;background:var(--g);color:#fff;border-radius:99px;padding:11px 28px;font-size:18px;font-weight:800;letter-spacing:.02em}
+.pt-tel{display:flex;align-items:center;gap:10px;border:1px solid #d9c9a3;background:#fff;border-radius:99px;padding:6px 20px 6px 6px;font-size:17px;font-weight:800;color:#3b3a2c;letter-spacing:0}
+.pt-tel i{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-style:normal;font-size:15px}
+.pt-tel em{font-style:normal;font-size:12px;font-weight:700;color:#8a7b5a;margin-right:-2px}
+.pt-where{margin-left:auto;text-align:right;font-size:12px;line-height:1.55;color:#6b604a}
+.pt-where b{display:block;font-size:13px;color:#3b3a2c}
+.pt-title{display:flex;align-items:center;justify-content:center;gap:26px;margin:24px 0 12px;font-size:34px;font-weight:800;color:var(--g2);letter-spacing:.04em}
+.pt-title i{font-style:normal;font-size:20px;color:var(--leaf)}
+.pt-info{display:flex;justify-content:space-between;gap:12px;padding:9px 24px;border:1px solid var(--line);border-radius:8px;background:#f3ecda;font-size:14px;color:#6b604a}
+.pt-info b{margin-left:8px;color:#2b2a22;font-weight:700}
+.pt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;align-items:start}
+.pt-col{border:1px solid #d6ceb6;border-radius:4px;background:#fff;overflow:hidden}
+.pt-th,.pt-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 76px}
+.pt.wchg .pt-th,.pt.wchg .pt-row{grid-template-columns:minmax(0,1fr) 72px 68px 48px}
+.pt-th{background:var(--g);color:#fff;font-size:13.5px;font-weight:700;height:38px;align-items:center;text-align:center;letter-spacing:0}
+.pt-th span+span{border-left:1px solid rgba(255,255,255,.18)}
+.pt-th span{display:flex;align-items:center;justify-content:center;height:100%}
+.pt-cat{display:flex;align-items:center;gap:7px;padding:5px 10px;background:#efe7d2;border-bottom:1px solid #e2d7bb;font-size:13px;font-weight:800;color:var(--brown);letter-spacing:0}
+.pt-cat i{width:7px;height:7px;border-radius:50%;background:var(--leaf);flex:none}
+.pt-row{min-height:34px;border-bottom:1px solid var(--rule)}
+.pt-row.alt{background:#f7f9f0}
+.pt-row:last-child{border-bottom:0}
+.pt-row span{display:flex;align-items:center;min-width:0}
+.pt-row span+span{border-left:1px solid var(--rule)}
+.pt-row .n{display:block;align-self:center;padding:4px 9px;font-size:14.5px;font-weight:700;line-height:1.22;letter-spacing:0;color:#2b2a22;word-break:keep-all}
+.pt-row .n small{display:block;margin-top:1px;font-size:11px;font-weight:500;color:#a0682a;letter-spacing:0}
+.pt-row .u{justify-content:center;text-align:center;padding:0 3px;font-size:12px;color:#6b665a;line-height:1.2;letter-spacing:0}
+.pt-row .p{justify-content:flex-end;padding-right:9px;font-size:16.5px;font-weight:800;color:#2f5a17;letter-spacing:0;white-space:nowrap}
+.pt-row .p.t{justify-content:center;padding-right:0;font-size:12px;font-weight:700;color:var(--brown)}
+.pt-row .c{justify-content:center;font-size:11px;font-weight:800;letter-spacing:0;white-space:nowrap}
+.pt-row .c.up{color:#d42a2a} .pt-row .c.down{color:#1e5bd0} .pt-row .c.same{color:#b5ae9c} .pt-row .c.new{color:var(--g)}
+.pt-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-bottom:12px;border-bottom:1px solid #ddd2b6;font-size:12px;color:#8a7f68}
+.pt-foot b{font-weight:800} .pt-foot .u{color:#d42a2a} .pt-foot .d{color:#1e5bd0}
+.pt-notice{display:grid;grid-template-columns:190px 1fr 1fr;gap:12px;margin-top:16px}
+.pt-notice h3{grid-row:span 2;margin:6px 0 0;font-size:23px;font-weight:800;line-height:1.3;color:var(--g2);letter-spacing:-.02em}
+.pt-card{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #e1d3ae;border-radius:10px;background:var(--card);font-size:13.5px;line-height:1.6;color:#4e4532}
+.pt-card i{display:flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;background:#8a5a1e;color:#fff;font-style:normal;font-size:12.5px;font-weight:800}
+.pt-farm{display:block;width:100%;height:112px;margin-top:20px;border-radius:12px 12px 0 0}
+.pt-bottom{display:flex;align-items:center;gap:20px;padding:18px 26px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,#3f2c18,#5a4426);color:#fff}
+.pt-bottom b{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.pt-bottom span{font-size:13.5px;opacity:.85}
+.pt-bottom em{margin-left:auto;font-style:normal;font-size:13.5px;opacity:.9}
 
 /* ================= 거래처 상세 (A4) ================= */
-.dp{--g:#1f7a22;--g2:#e7f2e5;--sub:#5b665b;--rule:#c9d6c6;width:794px;height:1123px;padding:30px 30px 26px;display:flex;flex-direction:column}
+.dp{--g:#3f6a22;--g2:#f1ecdb;--sub:#6b604a;--rule:#ddd2b6;width:794px;height:1123px;padding:30px 30px 26px;display:flex;flex-direction:column;background:#fffdf7}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:12px;border-bottom:3px solid var(--g)}
 .dh .b{display:flex;gap:12px;align-items:center}
 .dh img{width:48px}
-.dh b{display:block;font-size:24px;font-weight:700;color:var(--g);letter-spacing:-.02em;line-height:1.1}
+.dh b{display:block;font-size:24px;font-weight:800;color:#2f4d1a;letter-spacing:-.02em;line-height:1.1}
 .dh small{display:block;font-size:10px;color:var(--sub);line-height:1.5}
 .dh .r{text-align:right;font-size:10.5px;color:var(--sub);line-height:1.6}
 .dh .r strong{display:block;font-size:13px;color:#111}
 .dtitle{display:flex;justify-content:space-between;align-items:flex-end;margin:14px 0 8px;gap:12px}
-.dtitle h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.dtitle h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;color:#2f4d1a}
 .meta{display:grid;grid-template-columns:repeat(4,auto);border:1px solid var(--rule);border-radius:5px;overflow:hidden;font-size:11px}
 .meta span{padding:4px 9px;border-left:1px solid var(--rule)}
 .meta span:nth-child(odd){background:var(--g2);font-weight:700;color:var(--sub)}
 .meta span:first-child{border-left:0}
 table.dt{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
 .dt th{background:var(--g);color:#fff;font-weight:700;font-size:10.5px;padding:6px 4px}
-.dt td{border-bottom:1px solid #e3e9e1;padding:5px;vertical-align:middle;line-height:1.25}
-.dt td.c{text-align:center} .dt td.r{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.dt td{border-bottom:1px solid #ece6d6;padding:5px;vertical-align:middle;line-height:1.25}
+.dt tbody tr:nth-child(even) td{background:#f7f9f0}
+.dt td.c{text-align:center} .dt td.r{text-align:right;font-weight:800;color:#2f5a17;font-variant-numeric:tabular-nums}
 .dt td.nm{font-weight:700} .dt td.sm{font-size:10px;color:var(--sub)}
-.chg{font-size:10px;font-weight:800} .chg.up{color:#d42a2a} .chg.down{color:#1e5bd0} .chg.same{color:#a5aea4} .chg.new{color:var(--g)}
+.chg{font-size:10px;font-weight:800} .chg.up{color:#d42a2a} .chg.down{color:#1e5bd0} .chg.same{color:#b5ae9c} .chg.new{color:var(--g)}
 .dp.nochg .chgc{display:none}
 .notes{margin-top:10px;font-size:10px;color:var(--sub);line-height:1.6}
 .sf{margin-top:auto;padding-top:8px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-size:10px;color:var(--sub);font-weight:600}
@@ -171,19 +193,23 @@ table.dt{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed
       <div class="group">
         <span class="glabel">1. 엑셀 올리기</span>
         <label class="drop" id="drop">
-          <input type="file" id="file" accept=".xlsx,.xls,.xlsm,.csv">
-          <strong>엑셀 파일 선택</strong>
+          <input type="file" id="file" multiple accept=".xlsx,.xls,.xlsm,.csv">
+          <strong>엑셀 파일 추가 (여러 개 선택 가능)</strong>
           <span>또는 여기로 끌어다 놓기 · 엑셀/한셀 모두 가능</span>
         </label>
-        <div class="file" id="fileName">지금은 11월 09일 단가표 예시를 보여주고 있어요.</div>
+        <label for="book" style="display:block;margin-top:6px">작업할 단가표</label>
+        <select id="book"></select>
+        <div class="bookrow">
+          <button type="button" class="sbtn" id="replaceBtn">선택한 파일 갱신</button>
+          <button type="button" class="sbtn danger" id="removeBtn">목록에서 삭제</button>
+        </div>
+        <input hidden id="replace" type="file" accept=".xlsx,.xls,.xlsm,.csv">
+        <p class="hint">올린 단가표와 확정 이력은 이 컴퓨터의 브라우저에 저장됩니다. 다른 컴퓨터에서 이어 하려면 ‘엑셀로 내려받기’로 옮겨 주세요.</p>
+        <p class="warnbox" id="storageWarning" hidden role="alert">브라우저 저장 공간이 부족하거나 막혀 있습니다. 창을 닫기 전에 엑셀로 내려받아 주세요.</p>
+        <div class="file" id="fileName"></div>
         <button type="button" class="btn site" id="impBtn">관리자 페이지에 게시한 단가 가져오기</button>
         <button type="button" class="sbtn" id="loadLast">마지막 확정본 불러와서 고치기</button>
         <div id="msg" hidden></div>
-      </div>
-
-      <div class="group" id="sheetGroup" hidden>
-        <label for="sheet">시트 선택</label>
-        <select id="sheet"></select>
       </div>
 
       <div class="group">
@@ -250,7 +276,7 @@ table.dt{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed
   <p class="hint">관리자 페이지에서 단가를 고치고 ‘단가표 저장 및 게시’를 누른 다음 가져오면 됩니다.</p>
   <ol>
     <li>아래 초록 버튼을 브라우저 <b>즐겨찾기(북마크) 막대로 끌어다 놓아</b> 주세요. (처음 한 번만)<br>
-      <a class="bm" id="bmLink" href="javascript:(function(){fetch('/api/price-table').then(function(r){return r.json()}).then(function(j){location.href='https://anscks2580-cloud.github.io/vegefriends/#data='+encodeURIComponent(JSON.stringify(j))}).catch(function(){alert('키친메이트 단가표 사이트(market247)에서 눌러 주세요.')})})()">키친메이트 단가 가져오기</a></li>
+      <a class="bm" id="bmLink" href="javascript:(function(){fetch('/api/price-table').then(function(r){return r.json()}).then(function(j){location.href='SITE_ORIGIN#data='+encodeURIComponent(JSON.stringify(j))}).catch(function(){alert('키친메이트 단가표 사이트(market247)에서 눌러 주세요.')})})()">키친메이트 단가 가져오기</a></li>
     <li>키친메이트 관리자 페이지나 고객 화면에서 그 즐겨찾기를 누르면, 게시된 단가가 담긴 채로 이 화면이 열립니다.</li>
   </ol>
   <p class="or">즐겨찾기가 어려우면 — 복사해서 붙여넣기</p>
@@ -409,30 +435,109 @@ table.dt{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed
 <script>
 /* ===== 고정 정보 (바뀌면 여기만 고치면 됩니다) ===== */
 const INFO = {
+  brand: '키친메이트',
+  kicker: '농산물 · 식자재 전문 납품',
+  tagline: '신선함을 매일, 사장님 주방까지',
+  pill: '매일 확인하는 신선한 납품 단가',
   market: '대전 노은 농수산물시장',
   stall: '중앙청과 중도매인 2번 · 원예농협공판장 300번',
+  cutoff: '새벽 3시 이전 주문 당일 배송',
+  days: '월~토 배송',
   delivery: '월~토 배송 / 새벽 3시 이전 주문 당일 배송',
-  tagline: '작은 단가 차이도 반복되면 누적되어 식재료 비용에 영향을 줍니다.',
   address: '대전광역시 유성구 노은동로 33(노은동)',
   tels: ['010-5682-8700', '010-9722-8402'],
+  telLabels: ['대표', '부장'],
+  notes: [
+    '배송: 월~토 배송, 새벽 3시 이전 주문 시 당일 배송해 드립니다.',
+    '농산물 특성상 같은 품목이라도 산지와 선별 등급에 따라 가격 차이가 있습니다. 매장 용도에 맞는 규격으로 맞춰 드립니다.',
+    '대전 노은 농수산물시장 중도매인(중앙청과 2번 · 원예농협공판장 300번)이 당일 시세를 반영해 정한 단가입니다.',
+    '작은 단가 차이도 반복되면 식재료 비용에 영향을 줍니다. 최신 단가표가 필요하시면 언제든 문의해 주세요.',
+  ],
 };
 const LOGO = 'data:image/png;base64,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';
-const QR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges" class="segno"><path class="qrline" stroke="#111" d="M0 0.5h7m5 0h1m1 0h5m3 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h3m5 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m4 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h3m2 0h1m1 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m6 0h2m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h2m1 0h3m1 0h2m-20 1h1m5 0h1m1 0h1m1 0h2m5 0h1m3 0h2m2 0h3m-26 1h2m3 0h4m2 0h1m1 0h2m2 0h1m3 0h2m1 0h2m-27 1h1m3 0h3m1 0h2m2 0h3m1 0h2m1 0h1m2 0h1m-24 1h2m2 0h2m2 0h1m1 0h4m2 0h1m3 0h2m3 0h1m-25 1h4m1 0h1m1 0h2m3 0h1m1 0h1m2 0h2m2 0h2m4 0h1m-29 1h3m1 0h1m3 0h1m2 0h2m2 0h1m1 0h8m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h1m1 0h1m7 0h2m-27 1h1m10 0h1m6 0h1m3 0h1m1 0h1m1 0h1m1 0h1m-29 1h1m2 0h1m2 0h3m6 0h3m3 0h1m1 0h1m1 0h2m-27 1h2m2 0h1m3 0h4m1 0h3m1 0h8m1 0h3m-29 1h3m1 0h6m1 0h2m2 0h2m2 0h4m1 0h2m2 0h1m-29 1h1m3 0h2m1 0h1m1 0h5m2 0h1m2 0h2m1 0h1m1 0h1m-25 1h1m4 0h3m3 0h1m2 0h4m1 0h6m1 0h3m-21 1h1m5 0h3m3 0h1m3 0h2m-26 1h7m3 0h1m4 0h1m1 0h4m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h3m4 0h7m1 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m2 0h3m4 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m8 0h1m1 0h1m1 0h1m2 0h6m-28 1h1m5 0h1m2 0h3m3 0h2m2 0h1m1 0h6m1 0h1m-29 1h7m1 0h2m1 0h4m1 0h3m2 0h1m1 0h1m2 0h1"/></svg>';
 
-/* ===== 예시: 11월 09일 단가표 (단, 분류, [품목, 단위, 단가]) ===== */
-const EXAMPLE = [
- [1,'엽채류·나물·특수야채',[['적상추 (특)','4kg / box',35000],['꽃상추 (특)','4kg / box',24000],['청상추 (특)','4kg / box',24000],['알배기 (특)','약 8kg / box',25000],['봉지깻잎','2kg / box',39000],['부추','약 500g / 단',3500],['청경채 (샤브전용)','4kg / box',11000],['치커리','2kg / box',11000],['근대','4kg / box',35000],['양상추','12수 / box',17000],['적채','6수 / box',16000],['쑥갓','4kg / box',18000],['참나물','4kg / box',10000],['미나리','4kg / box',40000],['열무','4kg / box',10000],['얼갈이','4kg / box',8000],['시금치','4kg / box',18000],['아욱','4kg / box',25000],['비름나물','4kg / box',20000],['적근대','2kg / box',12000],['적겨자','2kg / box',18000],['케일','2kg / box',22000],['당귀','1kg / box',12000],['비타민','2kg / box',8000],['쌈추','1kg / box',22000],['적치커리','2kg / box',13000]]],
- [1,'콩나물·숙주·고사리·두부·묵',[['숙주','3.5kg / box',5500],['콩나물','3.5kg / box',4500],['찜콩나물','3.5kg / box',4500],['삶은고사리','1kg / 수입산',2300],['두부 (대)','3kg / 팩',5500],['두부 (중)','1.8kg / 팩',4500],['도토리묵 (송가네)','3kg / 팩',8500]]],
- [1,'양파',[['국산양파','15kg / 망',23000],['수입양파','15kg / 망',24000],['깐양파','1kg',2000],['적양파','15kg / 망','-']]],
- [2,'버섯류',[['팽이버섯','34개입/box',9000],['새송이 (특)','2kg',10000],['느타리버섯','2kg / box',10000],['맛타리버섯','200g / 팩',1200],['콩알새송이','2kg',4000],['엄지새송이','2kg',6000],['국산 표고','1kg',9000],['수입 표고버섯','4kg / box',27000],['양송이버섯','2kg / box',28000],['백목이버섯','1kg',16000],['흑목이버섯','1kg',17000],['백만송이','1.5kg / box',12000],['만가닥버섯','1.5kg / box',9000],['황금팽이버섯','1.5kg / box',30000],['노루궁뎅이','1kg / box',25000]]],
- [2,'계란',[['계란 (대)','1판 (30구)',5200],['계란 (특)','1판 (30구)',5500],['계란 (왕)','1판 (30구)',5900]]],
- [2,'근채류·서류',[['수입당근','10kg / box',9000],['박스무','20kg / box',12000],['깐양배추','3개입 (망)',12000],['포기배추','3개입 (망)',9000],['감자 (파지)','20kg / box',22000],['감자 (왕왕)','20kg / box',38000],['호박고구마','10kg / box',18000]]],
- [2,'마늘·생강',[['통마늘 (대)','1kg',11000],['통마늘 (중)','1kg',10000],['통마늘 (소)','1kg',10000],['국산 간마늘','1kg',8000],['국산 간생강','1kg',10000],['수입 통생강','1kg',12000]]],
- [3,'대파·고추·오이·가지·호박',[['관대파','4kg / 관',9000],['단대파','2kg / 단',5500],['깐쪽파','약 1kg / 단',7000],['청양고추 (특)','10kg / box',50000],['청양고추 (상)','10kg / box',40000],['청양고추 (특)','1kg',7000],['홍고추 (특)','1kg',10000],['꽈리고추 (특)','1kg',10000],['오이고추 (특)','1kg',6000],['청오이 (특)','10kg / box',40000],['백오이 (특)','10kg / box',40000],['애호박 (특)','20수 / box',42000],['쥬키니 (특)','10kg / box',30000],['가지 (특)','5kg / box',25000],['단호박 (국산)','8수 / box',23000]]],
- [3,'쌀·김치',[['햅쌀 (청풍명월)','20kg / 포',62000],['햅쌀 (맑은미)','20kg / 포',60000],['수입김치','10kg / box',15000],['국산김치','10kg / box',35000]]],
- [3,'과일',[['배 (특)','15kg / box',40000],['사과','10kg / box',52000],['방울토마토 (1번)','5kg / box',34000],['완숙토마토 (2번)','5kg / box',22000],['바나나','필리핀산',26000],['오렌지','72과 / box',62000],['찰토마토(1번)','5kg / box',22000]]],
-];
-const exampleItems = EXAMPLE.flatMap(([col, cat, rows]) => rows.map(r => ({col, cat, name:r[0], unit:r[1], priceRaw:r[2], grade:'', origin:'', note:'', no:''})));
+/* ===== 단가표 그림 (직접 그린 일러스트) ===== */
+const svgURI = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+const ART_PRODUCE = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" width="470" height="168" viewBox="0 0 470 168">
+<defs>
+<linearGradient id="bg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fffbf2"/><stop offset=".28" stop-color="#fbf4df"/><stop offset="1" stop-color="#e9efcf"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+<radialGradient id="cab" cx=".42" cy=".38" r=".62"><stop offset="0" stop-color="#f1f7d6"/><stop offset=".55" stop-color="#c3dc8c"/><stop offset="1" stop-color="#86ad4f"/></radialGradient>
+<radialGradient id="cab2" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#a9cb6a"/><stop offset="1" stop-color="#5f8f34"/></radialGradient>
+<radialGradient id="tom" cx=".35" cy=".32" r=".72"><stop offset="0" stop-color="#ff9a7a"/><stop offset=".6" stop-color="#e2462c"/><stop offset="1" stop-color="#b82e1c"/></radialGradient>
+<linearGradient id="car" x1="0" x2="1"><stop offset="0" stop-color="#f7a13c"/><stop offset="1" stop-color="#e2731b"/></linearGradient>
+<linearGradient id="egg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8a4f9e"/><stop offset="1" stop-color="#4a2458"/></linearGradient>
+<linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d7ad78"/><stop offset="1" stop-color="#b98a55"/></linearGradient>
+</defs>
+<rect width="470" height="168" fill="url(#bg)"/>
+<circle cx="398" cy="44" r="92" fill="url(#sun)"/>
+<g opacity=".5" fill="#c9d79a"><path d="M150 140 C180 96 210 92 240 120 C262 84 300 80 330 112 C352 88 392 86 470 104 L470 150 L150 150Z"/></g>
+<rect x="120" y="146" width="350" height="22" fill="url(#wood)"/>
+<rect x="120" y="146" width="350" height="3" fill="#a87a48" opacity=".6"/>
+<g>
+<path d="M186 120 C176 92 196 74 214 86 C222 66 250 70 250 94 C268 88 280 108 266 124 Z" fill="#7fb04a"/>
+<path d="M196 118 C192 98 206 88 218 96 C226 82 244 88 242 104" fill="none" stroke="#5e8c33" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g>
+<circle cx="300" cy="106" r="47" fill="url(#cab2)"/>
+<circle cx="304" cy="110" r="38" fill="url(#cab)"/>
+<path d="M304 74 C296 92 296 120 306 146 M304 110 C318 98 330 96 340 100 M304 116 C290 104 278 102 268 106 M305 126 C318 120 328 122 336 128 M304 130 C292 124 282 126 274 132" fill="none" stroke="#9bbf62" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M258 120 C250 96 262 72 284 66 C270 84 268 104 274 128 Z" fill="#6d9c3e" opacity=".85"/>
+<path d="M346 122 C356 100 348 76 326 66 C338 86 338 106 330 130 Z" fill="#6d9c3e" opacity=".85"/>
+</g>
+<g>
+<rect x="398" y="104" width="14" height="44" rx="5" fill="#a6c86e"/>
+<rect x="388" y="112" width="8" height="30" rx="4" fill="#9cc066" transform="rotate(-24 392 127)"/>
+<g fill="#3f7d2a"><circle cx="384" cy="92" r="17"/><circle cx="406" cy="80" r="20"/><circle cx="430" cy="92" r="17"/><circle cx="396" cy="104" r="15"/><circle cx="420" cy="104" r="15"/></g>
+<g fill="#58993a"><circle cx="390" cy="86" r="8"/><circle cx="408" cy="74" r="9"/><circle cx="428" cy="86" r="8"/><circle cx="402" cy="98" r="7"/><circle cx="422" cy="99" r="7"/></g>
+</g>
+<g transform="rotate(-18 214 138)">
+<path d="M150 132 L232 124 C240 124 244 134 236 140 L156 140 Z" fill="url(#car)"/>
+<path d="M170 128 l0 10 M190 126 l0 12 M210 125 l0 13" stroke="#c9601a" stroke-width="1.6" opacity=".6"/>
+<path d="M236 128 C248 116 256 112 266 112 M238 132 C252 128 262 130 270 136 M236 136 C246 140 254 148 256 156" stroke="#5e9b34" stroke-width="4" stroke-linecap="round" fill="none"/>
+</g>
+<g transform="rotate(-8 330 150)">
+<path d="M300 150 C300 140 314 134 334 136 C356 138 368 146 362 154 C354 162 306 162 300 150Z" fill="url(#egg)"/>
+<path d="M356 140 C362 134 370 134 374 138 C368 142 364 146 360 148Z" fill="#5e8c33"/>
+<ellipse cx="320" cy="144" rx="10" ry="3" fill="#fff" opacity=".22"/>
+</g>
+<g>
+<circle cx="246" cy="142" r="19" fill="url(#tom)"/>
+<path d="M246 124 l4 6 7-2 -4 6 6 4 -8 0 -5 5 -1-7 -7-2 7-3z" fill="#4f8a2c"/>
+<ellipse cx="239" cy="136" rx="5" ry="3" fill="#fff" opacity=".35"/>
+<circle cx="276" cy="150" r="14" fill="url(#tom)"/>
+<path d="M276 137 l3 5 6-2 -3 5 5 3 -6 0 -4 4 -1-5 -6-2 6-2z" fill="#4f8a2c"/>
+<ellipse cx="271" cy="145" rx="4" ry="2.4" fill="#fff" opacity=".35"/>
+</g>
+<g>
+<path d="M440 150 C440 132 452 122 462 124 C470 126 470 140 462 150Z" fill="#e94a2c"/>
+<path d="M452 124 C452 116 458 112 464 114" stroke="#4f8a2c" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+</svg>`);
+const ART_FARM = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" width="956" height="112" viewBox="0 0 956 112" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f7e2b0"/><stop offset="1" stop-color="#f8f0d6"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6cf"/><stop offset=".4" stop-color="#ffe9a6" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9a6" stop-opacity="0"/></radialGradient>
+<linearGradient id="field" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b3bc6a"/><stop offset="1" stop-color="#7d9440"/></linearGradient>
+</defs>
+<rect width="956" height="112" fill="url(#sky)"/>
+<circle cx="800" cy="58" r="120" fill="url(#glow)"/>
+<circle cx="800" cy="58" r="20" fill="#fff8de"/>
+<path d="M0 62 C80 40 160 44 240 56 C320 34 420 36 500 54 C580 40 660 38 740 52 C820 44 900 46 956 54 L956 112 L0 112Z" fill="#cbcf98"/>
+<path d="M0 70 C120 54 220 60 330 68 C450 56 560 58 680 68 C780 60 880 62 956 66 L956 112 L0 112Z" fill="#a7b46e"/>
+<g fill="#6f8a3c" opacity=".85"><circle cx="120" cy="62" r="9"/><circle cx="132" cy="64" r="7"/><circle cx="410" cy="58" r="8"/><circle cx="420" cy="61" r="6"/><circle cx="650" cy="60" r="9"/><circle cx="662" cy="63" r="6"/><circle cx="880" cy="60" r="8"/></g>
+<rect y="74" width="956" height="38" fill="url(#field)"/>
+<g stroke="#677d31" stroke-width="2.4" opacity=".75">
+<line x1="478" y1="74" x2="-380" y2="112"/><line x1="478" y1="74" x2="-200" y2="112"/><line x1="478" y1="74" x2="-40" y2="112"/><line x1="478" y1="74" x2="110" y2="112"/><line x1="478" y1="74" x2="250" y2="112"/><line x1="478" y1="74" x2="380" y2="112"/><line x1="478" y1="74" x2="478" y2="112"/><line x1="478" y1="74" x2="576" y2="112"/><line x1="478" y1="74" x2="706" y2="112"/><line x1="478" y1="74" x2="846" y2="112"/><line x1="478" y1="74" x2="996" y2="112"/><line x1="478" y1="74" x2="1156" y2="112"/><line x1="478" y1="74" x2="1336" y2="112"/>
+</g>
+<g stroke="#d9d98c" stroke-width="1.2" opacity=".55">
+<line x1="478" y1="74" x2="-290" y2="112"/><line x1="478" y1="74" x2="-120" y2="112"/><line x1="478" y1="74" x2="35" y2="112"/><line x1="478" y1="74" x2="180" y2="112"/><line x1="478" y1="74" x2="315" y2="112"/><line x1="478" y1="74" x2="430" y2="112"/><line x1="478" y1="74" x2="527" y2="112"/><line x1="478" y1="74" x2="641" y2="112"/><line x1="478" y1="74" x2="776" y2="112"/><line x1="478" y1="74" x2="921" y2="112"/><line x1="478" y1="74" x2="1076" y2="112"/><line x1="478" y1="74" x2="1246" y2="112"/>
+</g>
+<rect y="74" width="956" height="38" fill="#fff3c4" opacity=".12"/>
+</svg>`);
+
+/* ===== 처음 넣어 두는 단가표 (기존 사이트의 최신 단가표 5개) ===== */
+const SEED = [{"t":"키친메이트_1204_공용단가표.xlsx","s":"사이트 업로드","d":"12월 05일 기준","b":"12월 04일 기준","c":true,"x":[[1,"엽채류·나물·특수야채",[["적상추 (특)","4kg / box",26000,24000],["꽃상추 (특)","4kg / box",26000,24000],["청상추 (특)","4kg / box",20000,20000],["알배기 (특)","약 8kg / box",20000,15000],["봉지깻잎","2kg / box",18000,24000],["부추","약 500g / 단",6000,5500],["청경채 (샤브전용)","4kg / box",16000,16000],["치커리","2kg / box",8000,7000],["근대","4kg / box",18000,18000],["양상추 (특)","12수 / box",38000,34000],["적채","6수 / box",14000,14000],["쑥갓","4kg / box",20000,20000],["참나물","4kg / box",18000,16000],["미나리","4kg / box",35000,44000],["열무","4kg / box",15000,18000],["얼갈이","4kg / box",14000,14000],["시금치","4kg / box",16000,18000],["아욱","4kg / box",16000,16000],["방풍나물","2kg / box",16000,16000],["적근대","2kg / box",15000,15000],["적겨자","2kg / box",15000,13000],["케일","2kg / box",17000,14000],["당귀","1kg / box",22000,20000],["비타민","2kg / box",18000,15000],["쌈추","1kg / box",14000,12000],["적치커리","2kg / box",10000,12000]]],[1,"콩나물·숙주·고사리·두부·묵",[["숙주","3.5kg / box",5000,5000],["콩나물","3.5kg / box",4000,4000],["찜콩나물","3.5kg / box",4000,4000],["삶은고사리","1kg / 수입산",2300,2300],["두부 (대)","3kg / 팩",5500,5500],["두부 (중)","1.8kg / 팩",4500,4500],["도토리묵 (송가네)","3kg / 팩",8500,8500]]],[1,"양파",[["국산양파","15kg / 망",24000,24000],["수입양파","15kg / 망",24000,24000],["깐양파","1kg",2200,2200],["적양파","15kg / 망","시세 문의","N"]]],[2,"버섯류",[["팽이버섯","34개입/box",11000,11000],["새송이 (특)","2kg",10000,10000],["느타리버섯","2kg / box",6000,7000],["맛타리버섯","200g / 팩",1200,1200],["콩알새송이","2kg",4000,4000],["엄지새송이","2kg",6000,6000],["국산 표고","1kg",9000,10000],["수입 표고버섯","4kg / box",22000,24000],["양송이버섯","2kg / box",26000,26000],["백목이버섯","1kg",16000,16000],["흑목이버섯","1kg",17000,17000],["백만송이","1.5kg / box",11000,11000],["만가닥버섯","1.5kg / box",10000,10000],["황금팽이버섯","3kg / box",17000,17000],["노루궁뎅이","100g*6팩",24000,24000]]],[2,"계란",[["계란 (대)","1판 (30구)",5200,5200],["계란 (특)","1판 (30구)",5500,5500],["계란 (왕)","1판 (30구)",5900,5900]]],[2,"근채류·서류",[["수입당근","10kg / box",9000,9000],["제주 월동무","20kg / box",12000,"N"],["깐양배추","3개입 (망)",8000,8000],["포기배추(노랑)","3개입 (망)",7000,8000],["감자 (파지)","20kg / box",22000,22000],["감자 (왕왕)","20kg / box",38000,40000],["호박고구마","10kg / box",20000,20000]]],[2,"마늘·생강",[["통마늘 (대)","1kg",11000,11000],["통마늘 (중)","1kg",10000,10000],["통마늘 (소)","1kg",10000,10000],["국산 간마늘","1kg",8000,8000],["국산 간생강","1kg",10000,10000],["수입 통생강","1kg",12000,12000]]],[3,"대파·고추·오이·가지·호박",[["관대파","4kg / 관",8000,8000],["단대파","2kg / 단",5000,5500],["깐쪽파","약 1kg / 단",8000,10000],["청양고추 (특)","10kg / box",58000,55000],["청양고추 (상)","10kg / box",48000,48000],["청양고추 (특)","1kg",8000,8000],["홍고추 (특)","1kg",10000,9000],["꽈리고추 (특)","1kg",8000,8000],["오이고추 (특)","1kg",6000,5000],["청오이 (특)","10kg / box",48000,55000],["백오이 (특)","10kg / box",45000,45000],["애호박 (특)","20수 / box",28000,28000],["쥬키니 (특)","10kg / box",28000,28000],["가지 (특)","5kg / box",24000,24000],["단호박 (국산)","8수 / box",32000,32000]]],[3,"쌀·김치",[["햅쌀 (청풍명월)","20kg / 포",62000,62000],["햅쌀 (맑은미)","20kg / 포",59000,59000],["수입김치(이삼일)","10kg / box",15000,15000],["수입김치(임금님)","10kg / box",14000,14000]]],[3,"과일",[["배 (특)","15kg / box",50000,50000],["사과","10kg / box",45000,45000],["방울토마토 (1번)","5kg / box",32000,28000],["완숙토마토 (2번)","5kg / box",15000,15000],["바나나","필리핀산",24000,24000],["오렌지","72과 / box",65000,72000],["찰토마토(1번)","5kg / box",16000,17000]]]]},{"t":"달빛_전용_단가표.xlsx","s":"달빛 전용","d":"12월 04일 기준","b":"12월 03일 기준","c":true,"x":[[1,"엽채류·나물·특수야채",[["꽃상추(상)","4kg/box",18000,12000],["알배기(상)","약8kg/box",12000,15000],["부추 작은 단","단",5500,10],["부추 큰 단","단",11000,"N"],["청경채(상)","4kg/box",16000,"N"],["치커리","2kg/box",7000,"N"],["양상추","12개입/box",34000,"N"],["참나물","4kg/box",16000,"N"],["미나리","4kg/box",44000,"N"],["열무","4kg/box",18000,"N"],["얼갈이(상)","4kg/box",12000,"N"],["시금치(상)","4kg/box",14000,"N"],["아욱","4kg/box",12000,"N"],["방풍나물","4kg/box",15000,"N"],["세발나물","4kg/box",10000,"N"],["취나물(제주)","4kg/box",20000,"N"],["봄동","10kg/box",35000,"N"],["브로콜리","box/수입산",22000,"N"]]],[1,"콩나물·숙주·고사리·두부·묵",[["숙주(대도)","3.5kg/box",4500,"N"],["콩나물(통통이)","3.5kg/box",3500,"N"],["데친고사리(중부)","10kg/수입산",23000,"N"],["도토리묵(송가네)","3kg*4개",8500,"N"]]],[1,"양파",[["양파(국산)","15kg/망",24000,"N"]]],[2,"버섯류",[["팽이버섯(이노그린)","34개입/box",11000,"N"],["느타리버섯","2kg/box",7000,"N"],["표고버섯(수입)","4kg/box",22000,"N"]]],[2,"계란",[["계란(대)","1판(30구)",5200,"N"],["계란(특)","1판(30구)",5500,"N"],["계란(왕)","1판(30구)",5900,"N"]]],[2,"근채류·서류",[["당근(2L)","10kg/box",9000,"N"],["박스무","box/국내산",10000,"N"],["양배추","3구/망",8000,"N"],["포기배추","망/국내산",8000,"N"],["감자(파지)","20kg/box",20000,"N"],["알타리","단/국내산",3500,"N"],["비트(大)","낱개/국내산",3000,"N"],["연근슬라이스","1kg*10팩",4500,"N"],["채도라지","2kg/수입산",10000,"N"]]],[2,"마늘·생강",[["냉동다진마늘(수입)","1kg*10개",2500,"N"],["냉동다진생강(수입)","1kg*10개",3800,"N"]]],[3,"대파·고추·오이·가지·호박",[["관대파","4kg/관",7000,"N"],["깐쪽파","단/국내산",8000,"N"],["청양고추(특)","kg/국내산",8000,"N"],["꽈리고추(특)","4kg/box",25000,"N"],["꽈리고추(상)","4kg/box",15000,"N"],["청오이(상)","10kg/box",38000,"N"],["백오이(상)","10kg/box",35000,"N"],["애호박(상)","box/국내산",20000,"N"],["가지(상)","box/국내산",20000,"N"]]],[3,"쌀",[["햅쌀(청풍명월)","20kg/포",62000,"N"],["햅쌀(맑은미)","20kg/포",59000,"N"]]],[3,"수산·해조류",[["건파래자반","1장(20)",14000,"N"],["고가이리멸치(특)","1.5kg/box",26000,"N"],["물미역","약4kg/box",17000,"N"],["미역줄기","4kg/box",12000,"N"],["해파리채(염장)","4.5kg/box",29000,"N"],["새우젓(수입)","2kg*6통",8000,"N"]]],[3,"가공·기타 식자재",[["상각어묵(에스제이)","700g*10봉",3500,"N"],["꽃소금","15kg/포",16000,"N"],["호박씨(넥스)","700g*20봉",9000,"N"]]]]},{"t":"키친메이트-단가입력-12월03일.xlsx","s":"단가입력","d":"12월 03일 기준","b":"","c":false,"x":[[1,"엽채류·나물·특수야채",[["적상추 (특)","4kg / box",22000],["꽃상추 (특)","4kg / box",26000],["청상추 (특)","4kg / box",20000],["알배기 (특)","약 8kg / box",15000],["봉지깻잎","2kg / box",27000],["부추","약 500g / 단",5000],["청경채 (샤브전용)","4kg / box",20000],["치커리","2kg / box",8000],["근대","4kg / box",18000],["양상추","12수 / box",28000],["적채","6수 / box",14000],["쑥갓","4kg / box",18000],["참나물","4kg / box",15000],["미나리","4kg / box",35000],["열무","4kg / box",12000],["얼갈이","4kg / box",13000],["시금치","4kg / box",18000],["아욱","4kg / box",12000],["방풍나물","2kg / box",16000],["적근대","2kg / box",12000],["적겨자","2kg / box",12000],["케일","2kg / box",16000],["당귀","1kg / box",20000],["비타민","2kg / box",22000],["쌈추","1kg / box",12000],["적치커리","2kg / box",10000]]],[1,"콩나물·숙주·고사리·두부·묵",[["숙주","3.5kg / box",5000],["콩나물","3.5kg / box",4000],["찜콩나물","3.5kg / box",4000],["삶은고사리","1kg / 수입산",2300],["두부 (대)","3kg / 팩",5500],["두부 (중)","1.8kg / 팩",4500],["도토리묵 (송가네)","3kg / 팩",8500]]],[1,"양파",[["국산양파","15kg / 망",24000],["수입양파","15kg / 망",24000],["깐양파","1kg",2200],["적양파","15kg / 망","시세 문의"]]],[2,"버섯류",[["팽이버섯","34개입/box",10000],["새송이 (특)","2kg",10000],["느타리버섯","2kg / box",6000],["맛타리버섯","200g / 팩",1200],["콩알새송이","2kg",4000],["엄지새송이","2kg",6000],["국산 표고","1kg",9000],["수입 표고버섯","4kg / box",24000],["양송이버섯","2kg / box",22000],["백목이버섯","1kg",16000],["흑목이버섯","1kg",17000],["백만송이","1.5kg / box",9000],["만가닥버섯","1.5kg / box",9000],["황금팽이버섯","3kg / box",17000],["노루궁뎅이","100g*6팩",24000]]],[2,"계란",[["계란 (대)","1판 (30구)",5200],["계란 (특)","1판 (30구)",5500],["계란 (왕)","1판 (30구)",5900]]],[2,"근채류·서류",[["수입당근","10kg / box",9000],["박스무","20kg / box",10000],["깐양배추","3개입 (망)",8000],["포기배추(노랑)","3개입 (망)",8000],["감자 (파지)","20kg / box",22000],["감자 (왕왕)","20kg / box",38000],["호박고구마","10kg / box",20000]]],[2,"마늘·생강",[["통마늘 (대)","1kg",11000],["통마늘 (중)","1kg",10000],["통마늘 (소)","1kg",10000],["국산 간마늘","1kg",8000],["국산 간생강","1kg",10000],["수입 통생강","1kg",12000]]],[3,"대파·고추·오이·가지·호박",[["관대파","4kg / 관",8000],["단대파","2kg / 단",5500],["깐쪽파","약 1kg / 단",9000],["청양고추 (특)","10kg / box",55000],["청양고추 (상)","10kg / box",45000],["청양고추 (특)","1kg",8000],["홍고추 (특)","1kg",8000],["꽈리고추 (특)","1kg",8000],["오이고추 (특)","1kg",5000],["청오이 (특)","10kg / box",60000],["백오이 (특)","10kg / box",50000],["애호박 (특)","20수 / box",28000],["쥬키니 (특)","10kg / box",30000],["가지 (특)","5kg / box",23000],["단호박 (국산)","8수 / box",32000]]],[3,"쌀·김치",[["햅쌀 (청풍명월)","20kg / 포",62000],["햅쌀 (맑은미)","20kg / 포",59000],["수입김치(이삼일)","10kg / box",15000],["수입김치(임금님)","10kg / box",14000]]],[3,"과일",[["배 (특)","15kg / box",50000],["사과","10kg / box",48000],["방울토마토 (1번)","5kg / box",30000],["완숙토마토 (2번)","5kg / box",15000],["바나나","필리핀산",24000],["오렌지","72과 / box",75000],["찰토마토(1번)","5kg / box",17000]]]]},{"t":"키친메이트 공용 단가표","s":"사이트 업로드","d":"12월 03일 기준","b":"excel","c":false,"x":[[1,"엽채류·나물·특수야채",[["적상추 (특)","4kg / box",22000,28000],["꽃상추 (특)","4kg / box",26000,20000],["청상추 (특)","4kg / box",20000,20000],["알배기 (특)","약 8kg / box",15000,15000],["봉지깻잎","2kg / box",27000,28000],["부추","약 500g / 단",5500,5000],["청경채 (샤브전용)","4kg / box",20000,16000],["치커리","2kg / box",8000,7000],["근대","4kg / box",18000,20000],["양상추","12수 / box",28000,26000],["적채","6수 / box",14000,16000],["쑥갓","4kg / box",18000,18000],["참나물","4kg / box",15000,16000],["미나리","4kg / box",35000,35000],["열무","4kg / box",12000,12000],["얼갈이","4kg / box",13000,14000],["시금치","4kg / box",18000,18000],["아욱","4kg / box",12000,12000],["방풍나물","2kg / box",16000,16000],["적근대","2kg / box",12000,13000],["적겨자","2kg / box",12000,13000],["케일","2kg / box",16000,14000],["당귀","1kg / box",20000,20000],["비타민","2kg / box",22000,25000],["쌈추","1kg / box",12000,15000],["적치커리","2kg / box",10000,12000]]],[1,"콩나물·숙주·고사리·두부·묵",[["숙주","3.5kg / box",5000,5000],["콩나물","3.5kg / box",4000,4000],["찜콩나물","3.5kg / box",4000,4000],["삶은고사리","1kg / 수입산",2300,2300],["두부 (대)","3kg / 팩",5500,5500],["두부 (중)","1.8kg / 팩",4500,4500],["도토리묵 (송가네)","3kg / 팩",8500,8500]]],[1,"양파",[["국산양파","15kg / 망",24000,24000],["수입양파","15kg / 망",24000,24000],["깐양파","1kg",2200,2200],["적양파","15kg / 망","시세 문의"]]],[2,"버섯류",[["팽이버섯","34개입/box",10000,10000],["새송이 (특)","2kg",10000,10000],["느타리버섯","2kg / box",6000,7000],["맛타리버섯","200g / 팩",1200,1200],["콩알새송이","2kg",4000,4000],["엄지새송이","2kg",6000,6000],["국산 표고","1kg",9000,9000],["수입 표고버섯","4kg / box",24000,25000],["양송이버섯","2kg / box",22000,24000],["백목이버섯","1kg",16000,16000],["흑목이버섯","1kg",17000,17000],["백만송이","1.5kg / box",9000,9000],["만가닥버섯","1.5kg / box",9000,9000],["황금팽이버섯","3kg / box",17000,24000],["노루궁뎅이","100g*6팩",24000,25000]]],[2,"계란",[["계란 (대)","1판 (30구)",5200,5200],["계란 (특)","1판 (30구)",5500,5500],["계란 (왕)","1판 (30구)",5900,5900]]],[2,"근채류·서류",[["수입당근","10kg / box",9000,9000],["박스무","20kg / box",10000,10000],["깐양배추","3개입 (망)",8000,8000],["포기배추(노랑)","3개입 (망)",8000,8000],["감자 (파지)","20kg / box",22000,22000],["감자 (왕왕)","20kg / box",38000,38000],["호박고구마","10kg / box",20000,20000]]],[2,"마늘·생강",[["통마늘 (대)","1kg",11000,11000],["통마늘 (중)","1kg",10000,10000],["통마늘 (소)","1kg",10000,10000],["국산 간마늘","1kg",8000,8000],["국산 간생강","1kg",10000,10000],["수입 통생강","1kg",12000,12000]]],[3,"대파·고추·오이·가지·호박",[["관대파","4kg / 관",8000,8000],["단대파","2kg / 단",5500,5500],["깐쪽파","약 1kg / 단",9000,7000],["청양고추 (특)","10kg / box",55000,55000],["청양고추 (상)","10kg / box",45000,45000],["청양고추 (특)","1kg",8000,8000],["홍고추 (특)","1kg",8000,8000],["꽈리고추 (특)","1kg",8000,7000],["오이고추 (특)","1kg",5000,5000],["청오이 (특)","10kg / box",60000,60000],["백오이 (특)","10kg / box",50000,50000],["애호박 (특)","20수 / box",28000,25000],["쥬키니 (특)","10kg / box",30000,30000],["가지 (특)","5kg / box",23000,24000],["단호박 (국산)","8수 / box",32000,32000]]],[3,"쌀·김치",[["햅쌀 (청풍명월)","20kg / 포",62000,62000],["햅쌀 (맑은미)","20kg / 포",59000,59000],["수입김치(이삼일)","10kg / box",15000,15000],["수입김치(임금님)","10kg / box",14000,14000]]],[3,"과일",[["배 (특)","15kg / box",50000,50000],["사과","10kg / box",48000,50000],["방울토마토 (1번)","5kg / box",30000,32000],["완숙토마토 (2번)","5kg / box",15000,15000],["바나나","필리핀산",24000,25000],["오렌지","72과 / box",75000,75000],["찰토마토(1번)","5kg / box",17000,17000]]]]},{"t":"달빛대평_12월04일_등락수정.xlsx","s":"달빛 대평","d":"12월 05일 기준","b":"12월 04일 기준","c":true,"x":[[1,"엽채류·나물·특수야채",[["꽃상추(상)","4kg/box",20000,18000],["알배기(상)","약8kg/box",12000,12000],["부추 작은 단","단",6000,5000],["부추 큰 단","단",12000,10000],["청경채(상)","4kg/box",16000,16000],["치커리","2kg/box",8000,7000],["양상추","12개입/box",38000,34000],["참나물","4kg/box",16000,16000],["미나리","4kg/box",35000,44000],["열무","4kg/box",15000,18000],["얼갈이(상)","4kg/box",12000,12000],["시금치(상)","4kg/box",15000,14000],["아욱","4kg/box",12000,12000],["방풍나물","4kg/box",15000,15000],["세발나물","4kg/box",10000,10000],["취나물(제주)","4kg/box",22000,20000],["봄동","10kg/box",35000,35000],["브로콜리","box/수입산",32000,22000]]],[1,"콩나물·숙주·고사리·두부·묵",[["숙주(대도)","3.5kg/box",4500,4500],["콩나물(통통이)","3.5kg/box",3500,3500],["데친고사리(중부)","10kg/수입산",23000,23000],["도토리묵(송가네)","3kg*4개",8500,8500]]],[1,"양파",[["양파(국산)","15kg/망",24000,24000]]],[2,"버섯류",[["팽이버섯(이노그린)","34개입/box",10000,11000],["느타리버섯","2kg/box",6000,7000],["표고버섯(수입)","4kg/box",22000,22000]]],[2,"계란",[["계란(대)","1판(30구)",5200,5200],["계란(특)","1판(30구)",5500,5500],["계란(왕)","1판(30구)",5900,5900]]],[2,"근채류·서류",[["당근(2L)","10kg/box",9000,9000],["제주 월동무","box/국내산",12000,"N"],["양배추","3구/망",8000,8000],["포기배추","망/국내산",7000,8000],["감자(파지)","20kg/box",20000,20000],["알타리","단/국내산",3500,3500],["비트(大)","낱개/국내산",3000,3000],["연근슬라이스","1kg*10팩",4500,4500],["채도라지","2kg/수입산",10000,10000]]],[2,"마늘·생강",[["냉동다진마늘(수입)","1kg*10개",2500,2500],["냉동다진생강(수입)","1kg*10개",3800,3800]]],[3,"대파·고추·오이·가지·호박",[["관대파","4kg/관",8000,7000],["깐쪽파","단/국내산",8000,8000],["청양고추(특)","kg/국내산",8000,8000],["꽈리고추(특)","4kg/box",25000,25000],["꽈리고추(상)","4kg/box",15000,15000],["청오이(상)","10kg/box",38000,38000],["백오이(상)","10kg/box",34000,35000],["애호박(상)","box/국내산",20000,20000],["가지(상)","box/국내산",19000,20000]]],[3,"쌀",[["햅쌀(청풍명월)","20kg/포",62000,62000],["햅쌀(맑은미)","20kg/포",59000,59000]]],[3,"수산·해조류",[["물미역","약4kg/box",17000,17000],["미역줄기","4kg/box",12000,12000],["해파리채(염장)","4.5kg/box",29000,29000],["새우젓(수입)","2kg*6통",8000,8000]]],[3,"가공·기타 식자재",[["상각어묵(에스제이)","700g*10봉",3500,3500]]]]}];
 
 const P = window.KMParser;
 const $ = id => document.getElementById(id);
@@ -440,19 +545,17 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp
 const won = n => Math.abs(n).toLocaleString('ko-KR');
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 
-const S = { tab:'edit', source:'example', sheets:[], raw: exampleItems, hasPrev:false, mode:'grid', showChg:true, basis:'saved', dateLabel:'11월 09일 기준', client:'' };
-const EX_PREV_DIFF = {'적상추 (특)':32000,'봉지깻잎':42000,'미나리':38000,'근대':30000,'팽이버섯':10000,'양송이버섯':26000,'계란 (대)':5000,'박스무':14000,'청양고추 (특)|10kg / box':45000,'애호박 (특)':38000,'청오이 (특)':43000,'사과':55000,'방울토마토 (1번)':32000};
-const EX_BASE = {label:'예시 직전 단가', map: Object.fromEntries(exampleItems.map(i => { const k = i.name + '|' + i.unit, d = EX_PREV_DIFF[k] != null ? EX_PREV_DIFF[k] : EX_PREV_DIFF[i.name]; return [P.norm(k), d != null ? d : P.priceValue(i.priceRaw)]; }))};
-const records = () => store.get('km.records', []);
+const S = { tab:'edit', source:'upload', raw: [], hasPrev:false, mode:'grid', showChg:true, basis:'saved', dateLabel:'', client:'' };
+const records = () => docs.get(active)?.history || [];
 function confirmedBase(){
   const r = records().find(x => x.label !== S.dateLabel);
-  if (r) return r;
-  return S.source === 'example' ? EX_BASE : {label:'확정본 없음', map:{}};
+  return r || {label:'확정본 없음', map:{}};
 }
-
 function computeItems(){
   let raw = S.raw;
   if (!(S.hasPrev && S.basis === 'excel')) raw = raw.map(i => Object.assign({}, i, {prevRaw: undefined}));
@@ -470,16 +573,14 @@ function nameLines(name){
 const rowWeight = it => nameLines(it.name).length > 1 ? 1.32 : 1;
 
 /* ===== 3단 배치 ===== */
-const CAT_W = 1.8; // 분류 제목 + 소제목 높이를 행 단위로 환산
+const CAT_W = 1.8;
 function layoutColumns(items){
   let cats = [];
   items.forEach(it => { let c = cats[cats.length-1]; if (!c || c.name !== it.cat) cats.push(c = {name: it.cat, col: it.col, items: []}); c.items.push(it); });
   const h = c => CAT_W + c.items.reduce((s, it) => s + rowWeight(it), 0);
-  // 엑셀에 ‘단’ 번호가 모두 있으면 그대로
   if (cats.length && cats.every(c => c.col >= 1 && c.col <= 3)) {
     const cols = [[], [], []]; cats.forEach(c => cols[c.col - 1].push(c)); return cols;
   }
-  // 없으면 세 칸 높이가 가장 고르게 되도록 순서대로 나눔
   const total = cats.reduce((s, c) => s + h(c), 0), limit = total / 3;
   cats = cats.flatMap(c => {
     if (h(c) <= limit * 1.08) return [c];
@@ -497,9 +598,7 @@ function layoutColumns(items){
   return [cats.slice(0, best.i), cats.slice(best.i, best.j), cats.slice(best.j)];
 }
 
-const exBadge = () => S.source === 'example' ? '<span class="ex">예시 데이터</span>' : '';
 const isNum = p => /^[\d,]+$/.test(p);
-
 function priceCell(it){
   return `<span class="p${isNum(it.price) ? '' : ' t'}">${esc(it.price)}</span>`;
 }
@@ -510,25 +609,40 @@ function chgSpan(it){
   if (it.state === 'new') return `<span class="c new">NEW</span>`;
   return `<span class="c same">-</span>`;
 }
+function nameHtml(it){
+  const lines = nameLines(it.name);
+  const subs = lines.slice(1).concat(it.note ? [it.note] : []);
+  return esc(lines[0]) + subs.map(s => `<small>${esc(s)}</small>`).join('');
+}
+const plainDate = () => String(S.dateLabel || '').replace(/\s*기준\s*$/, '');
 
 function renderGrid(items){
   const cols = layoutColumns(items);
-  const colHtml = cols.map(cats => `<div class="ps-col">${cats.map(c => `
-      <div class="ps-cat">${esc(c.name)}</div>
-      <div class="ps-sub"><span>품목</span><span>단위</span><span>단가(원)</span>${S.showChg ? '<span>등락</span>' : ''}</div>
-      ${c.items.map(it => `<div class="ps-row" style="flex-grow:${rowWeight(it)}"><span class="n">${nameLines(it.name).map(esc).join('<br>')}</span><span class="u">${esc(it.unit)}</span>${priceCell(it)}${chgSpan(it)}</div>`).join('')}`).join('')}
+  const chg = S.showChg;
+  const th = `<div class="pt-th"><span>품목명</span><span>규격 / 포장</span><span>단가 (원)</span>${chg ? '<span>등락</span>' : ''}</div>`;
+  const colHtml = cols.map(cats => !cats.length ? '<div></div>' : `<div class="pt-col">${th}${cats.map(c => `
+      <div class="pt-cat"><i></i>${esc(c.name)}</div>
+      ${c.items.map((it, k) => `<div class="pt-row${k % 2 ? ' alt' : ''}"><span class="n">${nameHtml(it)}</span><span class="u">${esc(it.unit)}</span>${priceCell(it)}${chgSpan(it)}</div>`).join('')}`).join('')}
     </div>`).join('');
-  return `<div class="page ps${S.showChg ? ' wchg' : ''}">${exBadge()}
-    <div class="ps-head">
-      <img class="ps-logo" src="${LOGO}" alt="">
-      <div class="ps-brand"><b>KITCHEN MATE</b><i>FRESH VEGETABLE</i><small>${esc(INFO.market)}<br>${esc(INFO.stall)}</small></div>
-      <div class="ps-info"><strong>${esc(INFO.delivery)}</strong><span>${esc(INFO.tagline)}</span><span>주소 : ${esc(INFO.address)}</span>
-        <div class="tel">${INFO.tels.map(t => `☎ <u>${esc(t)}</u>`).join('&nbsp; ')}</div></div>
-      <div class="ps-qr"><div class="box">${QR_SVG}</div><span>QR로 바로가기</span></div>
-      ${S.showChg ? `<div class="ps-legend">등락: ${esc(basisLabel())} 대비 &nbsp;<b class="u">▲ 상승</b> &nbsp;<b class="d">▼ 하락</b></div>` : ''}
-      <div class="ps-date">${esc(S.dateLabel)}</div>
+  const tels = INFO.tels.map((n, i) => `<div class="pt-tel"><i>☎</i><em>${esc(INFO.telLabels[i] || '')}</em>${esc(n)}</div>`).join('');
+  const notes = INFO.notes.map((t, i) => `<div class="pt-card"><i>${i + 1}</i><div>${esc(t)}</div></div>`).join('');
+  return `<div class="page pt${chg ? ' wchg' : ''}">
+    <div class="pt-head">
+      <div class="pt-art"><img src="${ART_PRODUCE}" alt=""></div>
+      <div class="pt-brand"><img src="${LOGO}" alt="KM"><div><small>${esc(INFO.kicker)}</small><b>${esc(INFO.brand)}</b><span>${esc(INFO.tagline)}</span></div></div>
+      <div class="pt-pill">${esc(INFO.pill)}</div>
     </div>
-    <div class="ps-grid">${colHtml}</div>
+    <div class="pt-contact">
+      <div class="pt-order">☎ 주문 / 문의</div>${tels}
+      <div class="pt-where"><b>${esc(INFO.market)}</b>${esc(INFO.stall)}</div>
+    </div>
+    <div class="pt-title"><i>✦</i>${esc(INFO.brand)} 납품 단가표<i>✦</i></div>
+    <div class="pt-info"><span>단가 기준<b>${esc(plainDate())}</b></span><span>발주 마감<b>${esc(INFO.cutoff)}</b></span><span>배송<b>${esc(INFO.days)}</b></span></div>
+    <div class="pt-grid">${colHtml}</div>
+    <div class="pt-foot"><span>${chg ? `등락: ${esc(basisLabel())} 대비 &nbsp;<b class="u">▲ 상승</b> &nbsp;<b class="d">▼ 하락</b>` : ''}</span><span>※ 가격 및 규격은 시장 상황에 따라 변경될 수 있습니다. 자세한 문의는 위 연락처로 전화해 주세요.</span></div>
+    <div class="pt-notice"><h3>거래 및<br>납품 안내사항</h3>${notes}</div>
+    <img class="pt-farm" src="${ART_FARM}" alt="">
+    <div class="pt-bottom"><b>${esc(INFO.brand)}</b><span>${esc(INFO.tagline)}</span><em>${esc(INFO.address)}</em></div>
   </div>`;
 }
 
@@ -545,16 +659,16 @@ function renderDetail(items){
   let used = 0;
   items.forEach(it => { const cap = pages.length === 1 ? FIRST : NEXT; if (used + w(it) > cap) { pages.push([]); used = 0; } pages[pages.length-1].push(it); used += w(it); });
   const start = pages.map((p, i) => pages.slice(0, i).reduce((s, x) => s + x.length, 0));
-  const head = `<div class="dh"><div class="b"><img src="${LOGO}" alt=""><div><b>KITCHEN MATE</b><small>${esc(INFO.market)} · ${esc(INFO.stall)}</small></div></div>
+  const head = `<div class="dh"><div class="b"><img src="${LOGO}" alt=""><div><b>${esc(INFO.brand)}</b><small>${esc(INFO.market)} · ${esc(INFO.stall)}</small></div></div>
     <div class="r"><strong>${esc(S.dateLabel)}</strong>☎ ${INFO.tels.map(esc).join(' · ')}<br>${esc(INFO.address)}</div></div>`;
   const thead = `<thead><tr><th style="width:36px">번호</th><th style="width:130px">품목</th><th style="width:84px">규격 / 포장</th><th>선별 기준</th><th style="width:62px">원산지</th><th style="width:86px">공급단가(원)</th><th class="chgc" style="width:58px">등락</th><th style="width:110px">비고</th></tr></thead>`;
-  return pages.map((rows, pi) => `<div class="page dp${S.showChg ? '' : ' nochg'}">${pi === 0 ? exBadge() : ''}${head}
+  return pages.map((rows, pi) => `<div class="page dp${S.showChg ? '' : ' nochg'}">${head}
     ${pi === 0 ? `<div class="dtitle"><h2>공급단가표</h2><div class="meta"><span>거래처</span><span>${esc(S.client || '-')}</span><span>품목 수</span><span>${items.length}</span></div></div>` : '<div style="height:12px"></div>'}
     <table class="dt">${thead}<tbody>
       ${rows.map((it, k) => `<tr><td class="c">${esc(it.no || start[pi] + k + 1)}</td><td class="nm">${esc(it.name)}</td><td class="c sm">${esc(it.unit)}</td><td class="sm">${esc(it.grade)}</td><td class="c sm">${esc(it.origin)}</td><td class="r">${esc(it.price)}</td><td class="c chgc">${chgCell(it)}</td><td class="sm">${esc(it.note)}</td></tr>`).join('')}
     </tbody></table>
     ${pi === pages.length - 1 ? `<div class="notes">※ 본 단가는 기준일 단가이며 산지 및 시장 상황에 따라 변동될 수 있습니다.<br>※ 품절·규격·원산지 변경이 필요한 경우 사전 협의 후 납품합니다.</div>` : ''}
-    <div class="sf"><span>키친메이트 · ☎ ${esc(INFO.tels[0])}</span><span>${pi + 1} / ${pages.length}</span></div>
+    <div class="sf"><span>${esc(INFO.brand)} · ☎ ${esc(INFO.tels[0])}</span><span>${pi + 1} / ${pages.length}</span></div>
   </div>`).join('');
 }
 
@@ -568,17 +682,16 @@ function renderBasisSelect(){
 
 function render(){
   const items = computeItems();
-  window.__items = items;
   const shown = items.filter(i => String(i.name).trim());
   $('pages').innerHTML = S.mode === 'grid' ? renderGrid(shown) : renderDetail(shown);
   const c = {up:0, down:0, new:0};
   shown.forEach(i => { if (c[i.state] != null) c[i.state]++; });
-  $('stats').innerHTML = `<span class="chip">품목 ${shown.length}</span>` + (S.showChg ? `<span class="chip up">상승 ${c.up}</span><span class="chip down">하락 ${c.down}</span>` : '');
+  $('stats').innerHTML = `<span class="chip">품목 ${shown.length}</span>` + (S.showChg ? `<span class="chip up">상승 ${c.up}</span><span class="chip down">하락 ${c.down}</span>` + (c.new ? `<span class="chip new">신규 ${c.new}</span>` : '') : '');
   $('pinfo').textContent = S.mode === 'grid' ? '공용 단가표 1장' : `거래처 상세 · A4 ${$('pages').children.length}장`;
-  $('banner').textContent = S.source === 'example' ? '예시: 11월 09일 단가표를 그대로 옮긴 데이터입니다.' : '';
+  $('banner').textContent = shown.length ? '' : '품목이 없습니다. 엑셀을 올리거나 ‘+ 분류 추가’로 품목을 넣어 주세요.';
   $('mGrid').setAttribute('aria-pressed', S.mode === 'grid');
   $('mDetail').setAttribute('aria-pressed', S.mode === 'detail');
-  $('modeHint').textContent = S.mode === 'grid' ? '전체 거래처에 보내는 3단 단가표 (기존 양식)' : '선별 기준·원산지·비고까지 넣은 거래처별 A4 단가표';
+  $('modeHint').textContent = S.mode === 'grid' ? '전체 거래처에 보내는 3단 단가표' : '선별 기준·원산지·비고까지 넣은 거래처별 A4 단가표';
   $('clientGroup').hidden = S.mode !== 'detail';
   $('basis').disabled = !S.showChg;
   $('tEdit').setAttribute('aria-pressed', S.tab === 'edit');
@@ -591,7 +704,7 @@ function render(){
 }
 function fit(){
   const pages = $('pages'), first = pages.firstElementChild;
-  const pw = first ? first.offsetWidth : 873;
+  const pw = first ? first.offsetWidth : 1000;
   const s = Math.min(1, $('stage').clientWidth / pw);
   pages.style.transform = `scale(${s})`;
   $('stage').style.height = (pages.scrollHeight * s) + 'px';
@@ -601,74 +714,152 @@ addEventListener('resize', fit);
 function renderHistory(){
   const h = records();
   $('hist').innerHTML = h.length ? h.slice(0, 8).map(x => `<li><span>${esc(x.label)}</span><span>${esc(x.count)}개 품목</span></li>`).join('') : '<li><span>아직 확정한 단가가 없어요.</span></li>';
-  $('loadLast').hidden = !h.length;
+  $('loadLast').hidden = !h.some(r => r.items && r.items.length);
 }
-function showMsg(text, err){ const m = $('msg'); m.hidden = false; m.className = 'msg' + (err ? ' err' : ''); m.textContent = text; }
+function showMsg(text, err){ const m = $('msg'); m.hidden = !text; m.className = 'msg' + (err ? ' err' : ''); m.textContent = text; }
 let tt; function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => el.hidden = true, 3200); }
 const fmtDateLabel = d => `${String(d.getMonth()+1).padStart(2,'0')}월 ${String(d.getDate()).padStart(2,'0')}일 기준`;
 
-/* ===== 엑셀 업로드 ===== */
-async function handleFile(f){
-  if (!f) return;
-  try{
-    const buf = await f.arrayBuffer();
-    let data = new Uint8Array(buf);
-    if (/\.(xlsx|xlsm)$/i.test(f.name)) data = await P.normalizeXlsx(buf, JSZip);
-    const wb = XLSX.read(data, {type:'array'});
-    const sheets = P.parseWorkbook(wb, XLSX);
-    const ok = sheets.filter(s => s.ok && s.items.length);
-    if (!ok.length){ showMsg(`단가표를 찾지 못했습니다. 제목 줄에 ‘품목’과 ‘단가’ 칸이 있는지 확인해 주세요.`, true); return; }
-    S.sheets = ok; S.source = 'upload';
-    $('sheet').innerHTML = ok.map((s, i) => `<option value="${i}">${esc(s.sheetName)} · ${s.items.length}개 품목</option>`).join('');
-    $('sheetGroup').hidden = ok.length < 2;
-    $('fileName').textContent = '📄 ' + f.name;
-    useSheet(0);
-    showMsg(`${ok[0].sheetName} 시트에서 ${ok[0].items.length}개 품목을 읽었습니다.`);
-  }catch(e){ console.error(e); showMsg('파일을 읽지 못했습니다. 엑셀(.xlsx) 파일인지 확인해 주세요.', true); }
+/* ===== 단가표 여러 개 보관 (이 브라우저에 저장) ===== */
+const INDEX_KEY = 'km.docs.v2', DOC_KEY = id => 'km.doc.v2.' + id, selectionKey = 'km.selection.v2';
+const docs = new Map();
+let active;
+function saveIndex(){ store.set(INDEX_KEY, [...docs.keys()]); }
+function persist(doc){
+  const ok = store.set(DOC_KEY(doc.id), doc);
+  saveIndex();
+  $('storageWarning').hidden = ok;
 }
-function useSheet(i){
-  const s = S.sheets[i];
-  S.raw = s.items.map(it => Object.assign({}, it, {orig: String(it.priceRaw)})); S.hasPrev = s.hasPrev;
-  S.basis = s.hasPrev ? 'excel' : 'saved';
-  S.mode = s.detailed ? 'detail' : 'grid';
-  if (s.client) S.client = s.client;
-  S.dateLabel = fmtDateLabel(s.date || new Date());
-  $('dateLabel').value = S.dateLabel; $('client').value = S.client;
-  S.tab = 'edit'; saveDraft();
-  renderBasisSelect(); renderHistory(); render();
+const priceMap = rows => Object.fromEntries(rows.flatMap(([name, unit, v]) => [[P.norm(name), v], [P.norm(name + '|' + unit), v]]));
+function docFromSeed(s){
+  const excel = s.b === 'excel';
+  const raw = s.x.flatMap(([col, cat, rows]) => rows.map(r => {
+    const it = {col, cat, name: r[0], unit: r[1], priceRaw: r[2], grade:'', origin:'', note:'', no:'', orig: String(r[2])};
+    if (excel && r.length > 3) it.prevRaw = r[3];
+    return it;
+  }));
+  const history = [];
+  if (s.c) history.push({label: s.d, count: raw.length, at: Date.now(), mode:'grid', client:'',
+    map: priceMap(raw.map(it => [it.name, it.unit, P.priceValue(it.priceRaw)])), items: raw.map(it => ({...it}))});
+  if (s.b && !excel) {
+    const rows = s.x.flatMap(([, , rows]) => rows).filter(r => r.length > 3 && r[3] !== 'N').map(r => [r[0], r[1], P.priceValue(r[3])]);
+    history.push({label: s.b, count: rows.length, at: Date.now() - 864e5, mode:'grid', client:'', map: priceMap(rows)});
+  }
+  return {id: uid(), title: s.t, sheetName: s.s, history,
+    state: {source:'upload', raw, hasPrev: excel, mode:'grid', showChg:true, basis: excel ? 'excel' : 'saved', tab:'edit', dateLabel: s.d, client:''}};
 }
-
-$('file').addEventListener('change', e => handleFile(e.target.files[0]));
+function emptyDoc(title){
+  return {id: uid(), title, sheetName:'', history: [], state: stateFrom({items: [], date: new Date(), hasPrev: false})};
+}
+function loadDocs(){
+  const ids = store.get(INDEX_KEY, null);
+  if (Array.isArray(ids)) ids.forEach(id => { const d = store.get(DOC_KEY(id), null); if (d && d.state) docs.set(d.id, d); });
+  if (ids === null) {
+    SEED.forEach(s => { const d = docFromSeed(s); docs.set(d.id, d); });
+    // 예전 버전(단가표 1개)에서 작업하던 내용이 있으면 함께 옮김
+    const old = store.get('km.draft', null), oldRec = store.get('km.records', []);
+    if (old && old.raw && old.raw.length) {
+      const d = emptyDoc('이전에 작업하던 단가표');
+      Object.assign(d.state, {raw: old.raw, dateLabel: old.dateLabel || d.state.dateLabel});
+      d.history = Array.isArray(oldRec) ? oldRec : [];
+      docs.set(d.id, d);
+    }
+    docs.forEach(persist);
+  }
+  if (!docs.size) { const d = emptyDoc('새 단가표'); docs.set(d.id, d); persist(d); }
+}
+function stateFrom(sheet) {
+  return { source:'upload', raw:sheet.items.map(it=>({...it,orig:String(it.priceRaw)})), hasPrev:sheet.hasPrev,
+    mode:sheet.detailed?'detail':'grid', showChg:true, basis:sheet.hasPrev?'excel':'saved', tab:'edit',
+    dateLabel:fmtDateLabel(sheet.date || new Date()), client:sheet.client || '' };
+}
+function saveDraft() {
+  const doc = docs.get(active); if (!doc) return;
+  for (const k of ['source','raw','hasPrev','mode','showChg','basis','tab','dateLabel','client']) doc.state[k] = S[k];
+  persist(doc);
+}
+function activate(id) {
+  const doc = docs.get(id); if (!doc) return;
+  clearTimeout(rt); active = id; store.set(selectionKey, id);
+  Object.assign(S, doc.state, {skipEditor:false});
+  $('book').replaceChildren(...Array.from(docs.values(), d => new Option(d.title, d.id)));
+  $('book').value = id;
+  $('fileName').textContent = '';
+  $('client').value = S.client; $('dateLabel').value = S.dateLabel; $('showChg').checked = S.showChg;
+  $('msg').hidden = true; renderBasisSelect(); renderHistory(); render();
+}
+function register(title, sheet) {
+  const used = new Set(Array.from(docs.values(), d => d.title)); let unique = title;
+  for (let i = 2; used.has(unique); i++) unique = title + ' (' + i + ')';
+  const doc = {id: uid(), history: [], title: unique, sheetName: sheet.sheetName, state: stateFrom(sheet)};
+  docs.set(doc.id, doc); persist(doc); return doc.id;
+}
 const drop = $('drop');
+let queue = Promise.resolve();
+function enqueue(files, target) {
+  const list = Array.from(files); if (!list.length) return;
+  queue = queue.then(async () => {
+    let first, count = 0; const errors = [];
+    for (const file of list) try {
+      const buf = await file.arrayBuffer();
+      const bytes = /\.(xlsx|xlsm)$/i.test(file.name) ? await P.normalizeXlsx(buf, JSZip) : new Uint8Array(buf);
+      const wb = XLSX.read(bytes, {type:'array'});
+      const sheets = P.parseWorkbook(wb, XLSX).filter(s => s.ok && s.items.length);
+      if (!sheets.length) throw Error('품목·단가 제목이 있는 시트를 확인해 주세요.');
+      if (target) {
+        const doc = docs.get(target);
+        const sheet = sheets.find(s => s.sheetName === doc.sheetName) || sheets[0];
+        doc.state = stateFrom(sheet); doc.sheetName = sheet.sheetName; persist(doc); first = target; count++;
+      } else for (const sheet of sheets) {
+        const id = register(file.name + (sheets.length > 1 ? ' · ' + sheet.sheetName : ''), sheet);
+        first ||= id; count++;
+      }
+    } catch (e) { errors.push(file.name + ' — ' + (e.message || '파일을 읽지 못했습니다.')); }
+    if (first) activate(first);
+    showMsg([count ? (target ? '선택한 단가표를 새 파일로 갱신했습니다.' : count + '개 단가표를 추가했습니다. 위 ‘작업할 단가표’에서 골라 작업하세요.') : '', ...errors].filter(Boolean).join(' '), errors.length > 0);
+  }).catch(() => showMsg('파일을 처리하지 못했습니다. 다시 선택해 주세요.', true));
+}
+$('file').onchange = e => { enqueue(e.target.files); e.target.value = ''; };
+$('replaceBtn').onclick = () => $('replace').click();
+$('replace').onchange = e => {
+  if (e.target.files.length && confirm('선택한 단가표의 작업 내용을 새 파일로 바꿀까요? 확정 이력은 유지됩니다.')) enqueue(e.target.files, active);
+  e.target.value = '';
+};
+$('removeBtn').onclick = () => {
+  const doc = docs.get(active); if (!doc) return;
+  if (!confirm(`‘${doc.title}’을(를) 목록에서 지울까요? 이 단가표의 확정 이력도 함께 지워집니다.`)) return;
+  docs.delete(doc.id); store.del(DOC_KEY(doc.id));
+  if (!docs.size) { const d = emptyDoc('새 단가표'); docs.set(d.id, d); persist(d); }
+  saveIndex(); activate(docs.keys().next().value); toast('목록에서 지웠습니다.');
+};
+$('book').onchange = e => activate(e.target.value);
 ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
 ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
-drop.addEventListener('drop', e => handleFile(e.dataTransfer.files[0]));
-$('sheet').addEventListener('change', e => useSheet(+e.target.value));
-$('mGrid').onclick = () => { S.mode = 'grid'; render(); };
-$('mDetail').onclick = () => { S.mode = 'detail'; render(); };
+drop.addEventListener('drop', e => enqueue(e.dataTransfer.files));
+
+$('mGrid').onclick = () => { S.mode = 'grid'; saveDraft(); render(); };
+$('mDetail').onclick = () => { S.mode = 'detail'; saveDraft(); render(); };
 $('dateLabel').addEventListener('input', e => { S.dateLabel = e.target.value; saveDraft(); renderBasisSelect(); render(); });
-$('client').addEventListener('input', e => { S.client = e.target.value; render(); });
-$('showChg').addEventListener('change', e => { S.showChg = e.target.checked; render(); });
-$('basis').addEventListener('change', e => { S.basis = e.target.value; render(); });
+$('client').addEventListener('input', e => { S.client = e.target.value; saveDraft(); render(); });
+$('showChg').addEventListener('change', e => { S.showChg = e.target.checked; saveDraft(); render(); });
+$('basis').addEventListener('change', e => { S.basis = e.target.value; saveDraft(); render(); });
 
 $('confirmBtn').onclick = () => {
-  const items = (window.__items || []).filter(i => String(i.name).trim());
+  const items = computeItems().filter(i => String(i.name).trim());
   if (!items.length) { toast('확정할 품목이 없습니다.'); return; }
   const base = confirmedBase().label;
   const rec = {label: S.dateLabel, count: items.length, at: Date.now(),
     map: Object.fromEntries(items.map(i => [P.norm(i.name), i.now]).concat(items.map(i => [P.norm(i.name + '|' + i.unit), i.now]))),
-    items: S.raw.filter(it => String(it.name).trim()).map(({col, cat, name, unit, priceRaw}) => ({col, cat, name, unit, priceRaw}))};
+    mode:S.mode, client:S.client, items: S.raw.filter(it => String(it.name).trim()).map(it => ({...it}))};
   const h = records().filter(x => x.label !== rec.label); h.unshift(rec);
-  let ok = store.set('km.records', h.slice(0, 15));
-  if (!ok) ok = store.set('km.records', h.slice(0, 5));
+  docs.get(active).history = h.slice(0, 15);
   S.raw = S.raw.filter(it => String(it.name).trim()).map(it => Object.assign({}, it, {orig: String(it.priceRaw)}));
   S.source = 'confirmed'; saveDraft();
   renderHistory(); renderBasisSelect(); render();
-  toast(ok ? `${rec.label} 단가로 확정했습니다.` + (base === '확정본 없음' ? ' 다음 단가표부터 등락이 표시됩니다.' : ` 등락은 ${base} 단가와 비교됩니다.`) : '이 브라우저에서는 저장이 막혀 있어 확정을 기억하지 못합니다.');
+  toast(`${rec.label} 단가로 확정했습니다.` + (base === '확정본 없음' ? ' 다음 단가표부터 등락이 표시됩니다.' : ` 등락은 ${base} 단가와 비교됩니다.`));
 };
 
 /* ===== 편집표 ===== */
-const pv = v => { const n = P.priceValue(v); return n == null ? '' : n.toLocaleString('ko-KR'); };
 function renderEditor(items){
   let html = '<table class="et"><thead><tr><th style="width:64px">단</th><th style="width:22%">분류</th><th>품목</th><th style="width:16%">단위</th><th style="width:110px">단가(원)</th><th style="width:80px">직전</th><th style="width:76px">등락</th><th style="width:118px"></th></tr></thead><tbody>';
   let lastCat = null;
@@ -747,21 +938,13 @@ $('addCat').onclick = () => {
   saveDraft(); render();
   const last = $('editor').querySelector(`tr[data-i="${S.raw.length - 1}"] input[data-k="name"]`); if (last) { last.scrollIntoView({block:'center'}); last.focus(); }
 };
-$('tEdit').onclick = () => { S.tab = 'edit'; render(); };
-$('tView').onclick = () => { S.tab = 'view'; render(); };
+$('tEdit').onclick = () => { S.tab = 'edit'; saveDraft(); render(); };
+$('tView').onclick = () => { S.tab = 'view'; saveDraft(); render(); };
 
-/* ===== 작업 중인 표 자동 보관 (새로고침해도 유지) ===== */
-function saveDraft(){ if (S.source === 'example') return; store.set('km.draft', {raw: S.raw, dateLabel: S.dateLabel, source: S.source, at: Date.now()}); }
-function loadDraft(){
-  const d = store.get('km.draft', null); if (!d || !d.raw || !d.raw.length) return false;
-  S.raw = d.raw; S.dateLabel = d.dateLabel || S.dateLabel; S.source = d.source || 'draft';
-  $('fileName').textContent = '작업하던 단가표를 이어서 보여주고 있어요.';
-  return true;
-}
 $('loadLast').onclick = () => {
-  const r = records()[0]; if (!r || !r.items) { toast('불러올 확정본이 없습니다.'); return; }
+  const r = records().find(x => x.items && x.items.length); if (!r) { toast('불러올 확정본이 없습니다.'); return; }
   S.raw = r.items.map(it => Object.assign({grade:'', origin:'', note:'', no:''}, it, {orig: String(it.priceRaw)}));
-  S.source = 'confirmed'; S.hasPrev = false; S.basis = 'saved'; S.mode = 'grid'; S.tab = 'edit';
+  S.source = 'confirmed'; S.hasPrev = false; S.basis = 'saved'; S.mode = r.mode || 'grid'; S.client = r.client || ''; $('client').value = S.client; S.tab = 'edit';
   S.dateLabel = fmtDateLabel(new Date()); $('dateLabel').value = S.dateLabel;
   $('fileName').textContent = `${r.label} 확정본을 불러왔어요. 바뀐 단가만 고치면 됩니다.`;
   saveDraft(); renderBasisSelect(); renderHistory(); render();
@@ -784,7 +967,7 @@ function useSiteData(j){
   S.source = 'site'; S.hasPrev = false; S.basis = 'saved'; S.mode = 'grid'; S.tab = 'view';
   if (j.dateLabel) S.dateLabel = j.dateLabel;
   $('dateLabel').value = S.dateLabel;
-  $('fileName').textContent = `관리자 페이지에 게시된 ${S.dateLabel} 단가 ${items.length}개를 가져왔어요.`;
+  $('fileName').textContent = `관리자 페이지에 게시된 ${S.dateLabel} 단가 ${items.length}개를 지금 선택한 단가표에 가져왔어요.`;
   saveDraft(); renderBasisSelect(); renderHistory(); render();
   const done = records().some(r => r.label === S.dateLabel);
   showMsg(done ? '이미 확정한 날짜입니다. 단가가 바뀌었으면 다시 확정해 주세요.' : '확인 후 ‘이 단가로 확정’을 누르고 이미지로 저장하세요.');
@@ -813,26 +996,30 @@ $('xlsxBtn').onclick = () => {
   ws['!cols'] = [{wch:5}, {wch:26}, {wch:20}, {wch:14}, {wch:10}, {wch:16}];
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, '단가입력');
   const out = XLSX.write(wb, {bookType:'xlsx', type:'array'});
-  saveFile(`키친메이트-단가입력-${S.dateLabel.replace(/\s|기준/g,'')}.xlsx`, new Blob([out], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  const title = (docs.get(active)?.title || '').replace(/\.(xlsx|xls|xlsm|csv)$/i, '').replace(/[\\/:*?"<>|]/g, '');
+  saveFile(`${title || '키친메이트-단가입력'}-${S.dateLabel.replace(/\s|기준/g,'')}.xlsx`, new Blob([out], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
 };
 
 /* ===== 저장 (이미지 / PDF) ===== */
 async function capturePages(){
-  if (document.fonts && document.fonts.ready) await document.fonts.ready;
-  const cap = $('capture'); cap.innerHTML = $('pages').innerHTML;
+  const rows = computeItems().filter(it => String(it.name).trim());
+  if (!rows.length) throw Error('단가표에 품목이 없습니다.');
+  const markup = S.mode === 'detail' ? renderDetail(rows) : renderGrid(rows);
+  if (document.fonts?.ready) await document.fonts.ready;
+  const cap = document.createElement('div'); $('capture').append(cap); cap.innerHTML = markup;
   const out = [];
   for (const pg of cap.querySelectorAll('.page')){
     pg.style.boxShadow = 'none';
-    const ex = pg.querySelector('.ex'); if (ex) ex.remove();
-    out.push({canvas: await html2canvas(pg, {scale:2.8, backgroundColor:'#ffffff', logging:false}), w: pg.offsetWidth, h: pg.offsetHeight});
+    await Promise.all([...pg.querySelectorAll('img')].map(im => im.decode().catch(() => {})));
+    out.push({canvas: await html2canvas(pg, {scale: S.mode === 'detail' ? 2.8 : 2.2, backgroundColor: null, logging:false}), w: pg.offsetWidth, h: pg.offsetHeight});
   }
-  cap.innerHTML = '';
+  cap.remove();
   return out;
 }
 const baseName = () => `키친메이트-단가표-${S.dateLabel.replace(/\s|기준/g,'')}${S.mode==='detail'&&S.client?'-'+S.client:''}`;
 async function withBusy(btn, label, fn){
   const old = btn.textContent; btn.disabled = true; btn.textContent = label;
-  try{ await fn(); }catch(e){ console.error(e); toast('저장하지 못했습니다. 다시 시도해 주세요.'); }
+  try{ await fn(); }catch(e){ console.error(e); toast(e.message === '단가표에 품목이 없습니다.' ? e.message : '저장하지 못했습니다. 다시 시도해 주세요.'); }
   finally{ btn.disabled = false; btn.textContent = old; }
 }
 $('pngBtn').onclick = () => withBusy($('pngBtn'), '만드는 중…', async () => {
@@ -856,14 +1043,13 @@ async function saveFile(name, blob){
   setTimeout(() => URL.revokeObjectURL(url), 4000); toast(name + ' 저장 완료');
 }
 
-(function migrate(){ const old = store.get('km.confirmed', null); if (old && !records().length && old.map) store.set('km.records', [old]); })();
-const hashData = readHashData();
-if (!hashData) loadDraft();
-$('dateLabel').value = S.dateLabel;
-renderBasisSelect(); renderHistory(); render();
-if (hashData) useSiteData(hashData);
+$('bmLink').setAttribute('href', $('bmLink').getAttribute('href').replace('SITE_ORIGIN', location.origin + location.pathname));
 addEventListener('hashchange', () => { const j = readHashData(); if (j) useSiteData(j); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+loadDocs();
+{ const choice = store.get(selectionKey, null); activate(docs.has(choice) ? choice : docs.keys().next().value); }
+{ const j = readHashData(); if (j) useSiteData(j); }
 </script>
 </body>
 </html>
