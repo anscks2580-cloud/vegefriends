@@ -970,13 +970,16 @@ async function startView(){
   try{
     const r = await fetch(FB_URL + FB_NAME('price/public'), {cache: 'no-store'});
     if (!r.ok) throw 0;
-    const j = JSON.parse((await r.json()).fields.json.stringValue);
+    const doc = await r.json();
+    /* 올린 지 1주일이 넘은 단가표는 보여 주지 않음 */
+    if (Date.now() - Date.parse(doc.updateTime) > 7 * 864e5) throw 0;
+    const j = JSON.parse(doc.fields.json.stringValue);
     VIEW = {b: j.b}; S.showChg = !!j.c; S.dateLabel = j.d; S.mode = 'grid';
     const items = j.x.map(a => ({col: a[0], cat: a[1], name: a[2], unit: a[3], price: a[4], state: a[5], change: a[6], note: a[7]}));
     if (document.fonts?.ready) await Promise.race([document.fonts.ready, new Promise(ok => setTimeout(ok, 1500))]);
     box.innerHTML = renderGrid(items);
     document.title = `키친메이트 납품 단가표 · ${plainDate()}`;
-  }catch(e){ box.innerHTML = '<p class="vmsg">아직 올라온 단가표가 없습니다.<br>잠시 후 다시 열어 주세요.</p>'; }
+  }catch(e){ box.innerHTML = '<p class="vmsg">지금 볼 수 있는 단가표가 없습니다.<br>최신 단가는 키친메이트로 문의해 주세요.<br><b>' + INFO.tels.map(esc).join(' · ') + '</b></p>'; }
 }
 
 /* ===== 편집표 ===== */
