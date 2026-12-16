@@ -951,11 +951,11 @@ async function publishSheet(items, base){
   const key = store.get('km.pubkey', '');
   if (!key) return 'nokey';
   const json = JSON.stringify({d: S.dateLabel, b: base, c: S.showChg, x: items.map(i => [i.col || 0, i.cat, i.name, i.unit, i.price, i.state || '', i.change || 0, i.note || ''])});
-  const t = [{fieldPath: 't', setToServerValue: 'REQUEST_TIME'}];
+  const n = uid();
   try{
     const r = await fetch(FB_URL + FB_NAME('').replace(/\/$/, '') + ':commit', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({writes: [
-      {update: {name: FB_NAME('gate/last'), fields: {key: {stringValue: key}}}, updateTransforms: t},
-      {update: {name: FB_NAME('price/public'), fields: {json: {stringValue: json}}}, updateTransforms: t}]})});
+      {update: {name: FB_NAME('gate/last'), fields: {key: {stringValue: key}, n: {stringValue: n}}}},
+      {update: {name: FB_NAME('price/public'), fields: {json: {stringValue: json}}}}]})});
     return r.ok ? 'ok' : 'fail';
   }catch(e){ return 'fail'; }
 }
