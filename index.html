@@ -97,76 +97,75 @@ table.et{width:100%;border-collapse:collapse;font-size:13px}
 /* ================= 출력물 공통 ================= */
 .page{color:#2b2a22;font-family:'Pretendard','Malgun Gothic',sans-serif;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.08)}
 
-/* ================= 공용 단가표 (새 디자인) 폭 1000px ================= */
-.pt{--g:#3f6a22;--g2:#2f4d1a;--leaf:#7f9a3c;--cream:#fbf6ea;--card:#fffbf2;--line:#e6dcc3;--brown:#6b4a1e;--rule:#ece6d6;
-  width:1000px;padding:22px;background:var(--cream)}
-.pt-head{position:relative;display:flex;height:168px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
-.pt-brand{position:relative;z-index:2;display:flex;align-items:center;gap:18px;padding:0 26px;flex:1;min-width:0}
-.pt-brand img{width:88px;height:auto;flex:none}
-.pt-brand small{display:block;font-size:13px;font-weight:700;color:#5b6b2f;letter-spacing:.02em}
-.pt-brand b{display:block;margin:2px 0 6px;font-size:46px;font-weight:800;color:var(--g2);letter-spacing:0;line-height:1.05}
-.pt-brand span{display:block;font-size:16px;color:#6b5a3a;letter-spacing:-.01em}
-.pt-art{position:absolute;right:0;top:0;width:470px;height:100%}
-.pt-art img{display:block;width:100%;height:100%}
-.pt-art::after{content:"";position:absolute;left:0;top:0;width:190px;height:100%;background:linear-gradient(90deg,#fffbf2 15%,rgba(255,251,242,0))}
-.pt-pill{position:absolute;z-index:3;right:22px;top:18px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:99px;padding:7px 18px;font-size:13px;font-weight:700;color:#4e5a2c;box-shadow:0 2px 6px rgba(80,60,20,.08)}
-.pt-contact{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.pt-order{display:flex;align-items:center;gap:10px;background:var(--g);color:#fff;border-radius:99px;padding:11px 28px;font-size:18px;font-weight:800;letter-spacing:.02em}
-.pt-tel{display:flex;align-items:center;gap:10px;border:1px solid #d9c9a3;background:#fff;border-radius:99px;padding:6px 20px 6px 6px;font-size:17px;font-weight:800;color:#3b3a2c;letter-spacing:0}
-.pt-tel i{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-style:normal;font-size:15px}
-.pt-tel em{font-style:normal;font-size:12px;font-weight:700;color:#8a7b5a;margin-right:-2px}
-.pt-where{margin-left:auto;text-align:right;font-size:12px;line-height:1.55;color:#6b604a}
-.pt-where b{display:block;font-size:13px;color:#3b3a2c}
-.pt-title{display:flex;align-items:center;justify-content:center;gap:26px;margin:24px 0 12px;font-size:34px;font-weight:800;color:var(--g2);letter-spacing:.04em}
-.pt-title i{font-style:normal;font-size:20px;color:var(--leaf)}
-.pt-info{display:flex;justify-content:space-between;gap:12px;padding:9px 24px;border:1px solid var(--line);border-radius:8px;background:#f3ecda;font-size:14px;color:#6b604a}
-.pt-info b{margin-left:8px;color:#2b2a22;font-weight:700}
-.pt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;align-items:start}
-.pt-col{border:1px solid #d6ceb6;border-radius:4px;background:#fff;overflow:hidden}
+/* ================= 공용 단가표 (짙은 초록 + 흰 카드) 폭 1000px ================= */
+.pt{--g:#0f3b2a;--g2:#17513a;--ac:#1fa84a;--ac2:#4fe070;--tint:#e8f5ea;--line:#dce6dc;--rule:#edf2ec;--ink:#14231b;--sub:#66756b;
+  width:1000px;padding:0;background:#f3f6f2;color:var(--ink)}
+.pt-head{position:relative;padding:28px 36px 34px;background:linear-gradient(120deg,#0c3024 0%,#12402e 55%,#1a5a40 100%);color:#fff;overflow:hidden}
+.pt-head::before{content:"";position:absolute;right:-90px;top:-150px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.045)}
+.pt-head::after{content:"";position:absolute;right:120px;bottom:-190px;width:300px;height:300px;border-radius:50%;background:rgba(79,224,112,.07)}
+.pt-brand{position:relative;z-index:2;display:flex;align-items:center;gap:12px}
+.pt-logo{display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:12px;background:#fff;flex:none}
+.pt-logo img{width:38px;height:auto;display:block}
+.pt-brand b{display:block;font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.pt-brand small{display:block;margin-top:2px;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.62)}
+.pt-brand em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.22em;color:rgba(255,255,255,.5)}
+.pt-kick{position:relative;z-index:2;margin-top:24px;font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--ac2)}
+.pt-title{position:relative;z-index:2;margin-top:6px;font-size:50px;font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.pt-title em{font-style:normal;color:var(--ac2)}
+.pt-sub{position:relative;z-index:2;margin-top:10px;font-size:15.5px;color:rgba(255,255,255,.78)}
+.pt-date{position:absolute;z-index:2;right:36px;bottom:34px;padding:14px 26px 15px;border-radius:16px;background:#fff;color:var(--g);text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.pt-date small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--ac)}
+.pt-date b{display:block;margin-top:3px;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.pt-info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 28px 0}
+.pt-info span{display:flex;align-items:center;gap:10px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:12px;font-weight:800;color:var(--ac);white-space:nowrap}
+.pt-info b{font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.pt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 28px 0;align-items:stretch}
+.pt-col{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
 .pt-th,.pt-row{display:grid;grid-template-columns:minmax(0,1fr) 84px var(--pw,76px)}
 .pt.wchg .pt-th,.pt.wchg .pt-row{grid-template-columns:minmax(0,1fr) var(--uw,72px) var(--pw,68px) var(--cw,48px)}
-.pt-th{background:var(--g);color:#fff;font-size:13.5px;font-weight:700;height:38px;align-items:center;text-align:center;letter-spacing:0}
-.pt-th span+span{border-left:1px solid rgba(255,255,255,.18)}
+.pt-th{flex:none;background:var(--g);color:#fff;font-size:13px;font-weight:700;height:38px;align-items:center;text-align:center;letter-spacing:0}
 .pt-th span{display:flex;align-items:center;justify-content:center;height:100%}
-.pt-cat{display:flex;align-items:center;gap:7px;padding:5px 10px;background:#efe7d2;border-bottom:1px solid #e2d7bb;font-size:13px;font-weight:800;color:var(--brown);letter-spacing:0}
-.pt-cat i{width:7px;height:7px;border-radius:50%;background:var(--leaf);flex:none}
-.pt-row{min-height:34px;border-bottom:1px solid var(--rule)}
-.pt-row.alt{background:#f7f9f0}
+.pt-cat{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--tint);border-bottom:1px solid #d5e9d8;font-size:13px;font-weight:800;color:#12703a;letter-spacing:0}
+.pt-cat i{width:4px;height:13px;border-radius:2px;background:var(--ac);flex:none}
+.pt-row{flex:1 0 auto;min-height:34px;border-bottom:1px solid var(--rule)}
+.pt-row.alt{background:#f8fbf7}
 .pt-row:last-child{border-bottom:0}
 .pt-row span{display:flex;align-items:center;min-width:0}
 .pt-row span+span{border-left:1px solid var(--rule)}
-.pt-row .n{display:block;align-self:center;padding:4px 9px;font-size:14.5px;font-weight:700;line-height:1.22;letter-spacing:0;color:#2b2a22;word-break:keep-all}
-.pt-row .n small{display:block;margin-top:1px;font-size:11px;font-weight:500;color:#a0682a;letter-spacing:0}
-.pt-row .u{justify-content:center;text-align:center;padding:0 3px;font-size:12px;color:#6b665a;line-height:1.2;letter-spacing:0}
-.pt-row .p{justify-content:flex-end;padding-right:9px;font-size:16.5px;font-weight:800;color:#2f5a17;letter-spacing:0;white-space:nowrap}
-.pt-row .p.t{justify-content:center;padding-right:0;font-size:12px;font-weight:700;color:var(--brown)}
+.pt-row .n{display:block;align-self:center;padding:4px 10px;font-size:14.5px;font-weight:700;line-height:1.22;letter-spacing:0;color:var(--ink);word-break:keep-all}
+.pt-row .n small{display:block;margin-top:1px;font-size:11px;font-weight:600;color:var(--ac);letter-spacing:0}
+.pt-row .u{justify-content:center;text-align:center;padding:0 3px;font-size:12px;color:var(--sub);line-height:1.2;letter-spacing:0}
+.pt-row .p{justify-content:flex-end;padding-right:9px;font-size:16.5px;font-weight:800;color:var(--g);letter-spacing:0;white-space:nowrap}
+.pt-row .p.t{justify-content:center;padding-right:0;font-size:12px;font-weight:700;color:var(--sub)}
 .pt-row .c{justify-content:center;font-size:11px;font-weight:800;letter-spacing:0;white-space:nowrap}
-.pt-row .c.up{color:#d42a2a} .pt-row .c.down{color:#1e5bd0} .pt-row .c.same{color:#b5ae9c} .pt-row .c.new{color:var(--g)}
-.pt-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-bottom:12px;border-bottom:1px solid #ddd2b6;font-size:12px;color:#8a7f68}
+.pt-row .c.up{color:#d42a2a} .pt-row .c.down{color:#1e5bd0} .pt-row .c.same{color:#b9c2bb} .pt-row .c.new{color:var(--ac)}
+.pt-foot{display:flex;justify-content:space-between;gap:12px;margin:10px 30px 0;font-size:12px;color:var(--sub)}
 .pt-foot b{font-weight:800} .pt-foot .u{color:#d42a2a} .pt-foot .d{color:#1e5bd0}
-.pt-notice{display:grid;grid-template-columns:190px 1fr 1fr;gap:12px;margin-top:16px}
-.pt-notice h3{grid-row:span 2;margin:6px 0 0;font-size:23px;font-weight:800;line-height:1.3;color:var(--g2);letter-spacing:-.02em}
-.pt-card{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #e1d3ae;border-radius:10px;background:var(--card);font-size:13.5px;line-height:1.6;color:#4e4532}
-.pt-card i{display:flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;background:#8a5a1e;color:#fff;font-style:normal;font-size:12.5px;font-weight:800}
-.pt-farm{display:block;width:100%;height:112px;margin-top:20px;border-radius:12px 12px 0 0}
-.pt-bottom{display:flex;align-items:center;gap:20px;padding:18px 26px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,#3f2c18,#5a4426);color:#fff}
-.pt-bottom b{font-size:24px;font-weight:800;letter-spacing:-.02em}
-.pt-bottom span{font-size:13.5px;opacity:.85}
-.pt-bottom em{margin-left:auto;font-style:normal;font-size:13.5px;opacity:.9}
+.pt-notice{margin:18px 28px 0;padding:18px 20px 20px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.pt-notice h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.pt-notice h3 i{padding:3px 8px;border-radius:6px;background:var(--g);color:#fff;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em}
+.pt-notice h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.pt-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pt-card{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13.5px;line-height:1.55;color:#34433a}
+.pt-card i{display:flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--tint);color:#12703a;font-style:normal;font-size:12px;font-weight:800}
+.pt-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:20px;padding:20px 36px 22px;background:var(--tint)}
+.pt-bottom small{display:block;font-size:11.5px;font-weight:800;color:var(--ac);letter-spacing:.02em}
+.pt-bottom b{display:block;margin-top:3px;font-size:28px;font-weight:800;color:var(--g);letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.pt-bottom b i{margin:0 12px;font-style:normal;font-weight:400;color:#8fb59b}
+.pt-bottom .w{text-align:right;font-size:12px;line-height:1.55;color:var(--sub)}
+.pt-bottom .w strong{display:block;font-size:14px;font-weight:800;color:var(--ink)}
 
 /* ================= 공용 단가표 A4 인쇄용 (1000 x 1414, 한 장에 꽉 차게) ================= */
-.pt.a4{height:1414px;padding:18px 20px 16px;display:flex;flex-direction:column;--rh:30px;--k:1}
-.pt.a4 .pt-head{height:112px;flex:none}
-.pt.a4 .pt-brand img{width:66px}
-.pt.a4 .pt-brand b{font-size:36px;margin:1px 0 3px}
-.pt.a4 .pt-brand small{font-size:12px} .pt.a4 .pt-brand span{font-size:14px}
-.pt.a4 .pt-art{width:360px} .pt.a4 .pt-pill{top:12px;padding:5px 14px;font-size:12px}
-.pt.a4 .pt-contact{margin-top:8px;padding:7px 12px;flex:none}
-.pt.a4 .pt-order{padding:8px 22px;font-size:16px}
-.pt.a4 .pt-tel{font-size:16px;padding:4px 18px 4px 4px} .pt.a4 .pt-tel i{width:27px;height:27px}
-.pt.a4 .pt-title{margin:12px 0 8px;font-size:28px;flex:none}
-.pt.a4 .pt-info{padding:6px 20px;font-size:13px;flex:none}
-.pt.a4 .pt-grid{margin-top:8px;gap:10px;flex:none}
+.pt.a4{height:1414px;display:flex;flex-direction:column;--rh:30px;--k:1}
+.pt.a4 .pt-head{flex:none;padding:16px 30px 18px}
+.pt.a4 .pt-logo{width:40px;height:40px;border-radius:10px} .pt.a4 .pt-logo img{width:30px}
+.pt.a4 .pt-brand b{font-size:17px} .pt.a4 .pt-brand small{font-size:9.5px}
+.pt.a4 .pt-kick{display:none}
+.pt.a4 .pt-title{margin-top:10px;font-size:34px}
+.pt.a4 .pt-sub{margin-top:4px;font-size:13px}
+.pt.a4 .pt-date{right:30px;bottom:16px;padding:9px 20px 10px;border-radius:12px} .pt.a4 .pt-date b{font-size:24px}
+.pt.a4 .pt-info{flex:none;margin:10px 20px 0;gap:10px} .pt.a4 .pt-info span{padding:6px 14px} .pt.a4 .pt-info b{font-size:13.5px}
+.pt.a4 .pt-grid{flex:none;margin:8px 20px 0;gap:10px}
 .pt.a4 .pt-th{height:calc(var(--rh) + 2px);font-size:calc(13px * var(--k))}
 .pt.a4 .pt-cat{padding:calc((var(--rh) - 22px) / 2) 10px;font-size:calc(13px * var(--k));line-height:22px}
 .pt.a4 .pt-row{min-height:var(--rh)}
@@ -176,16 +175,14 @@ table.et{width:100%;border-collapse:collapse;font-size:13px}
 .pt.a4 .pt-row .p{font-size:calc(16.5px * var(--k))}
 .pt.a4 .pt-row .p.t{font-size:calc(12px * var(--k))}
 .pt.a4 .pt-row .c{font-size:calc(11px * var(--k))}
-.pt.a4 .pt-foot{margin-top:7px;padding-bottom:0;border-bottom:0;font-size:11.5px;flex:none}
-.pt.a4 .pt-notice{margin-top:10px;padding-top:10px;border-top:1px solid #ddd2b6;gap:8px;grid-template-columns:150px 1fr 1fr;flex:none}
-.pt.a4 .pt-notice h3{font-size:19px;margin-top:2px}
-.pt.a4 .pt-card{padding:7px 12px;font-size:12px;line-height:1.45;gap:9px}
-.pt.a4 .pt-card i{width:20px;height:20px;font-size:11px}
+.pt.a4 .pt-foot{flex:none;margin:6px 22px 0;font-size:11.5px}
+.pt.a4 .pt-notice{flex:none;margin:10px 20px 0;padding:10px 14px 12px;border-radius:12px}
+.pt.a4 .pt-notice h3{margin-bottom:8px;font-size:15px}
+.pt.a4 .pt-cards{gap:8px} .pt.a4 .pt-card{padding:7px 11px;font-size:12px;line-height:1.45;gap:9px;border-radius:10px}
+.pt.a4 .pt-card i{width:22px;height:22px;border-radius:7px;font-size:11px}
 .pt.a4 .pt-fill{flex:1 1 0;min-height:0}
-.pt.a4 .pt-farm{height:56px;margin-top:10px;flex:none}
-.pt.a4 .pt-bottom{padding:10px 22px;flex:none} .pt.a4 .pt-bottom b{font-size:19px}
-.pt.a4 .pt-bottom span,.pt.a4 .pt-bottom em{font-size:12.5px}
-.pt.a4.nofarm .pt-farm{display:none} .pt.a4.nofarm .pt-bottom{border-radius:12px;margin-top:10px}
+.pt.a4 .pt-bottom{flex:none;margin-top:8px;padding:9px 30px 10px} .pt.a4 .pt-bottom b{font-size:21px;margin-top:1px}
+.pt.a4 .pt-bottom small{font-size:10.5px} .pt.a4 .pt-bottom .w{font-size:11px} .pt.a4 .pt-bottom .w strong{font-size:12.5px}
 .pt.a4.nonotice .pt-notice{display:none}
 
 /* ================= 거래처 상세 (A4) ================= */
@@ -613,7 +610,15 @@ function layoutColumns(items){
   items.forEach(it => { let c = cats[cats.length-1]; if (!c || c.name !== it.cat) cats.push(c = {name: it.cat, col: it.col, items: []}); c.items.push(it); });
   const h = c => CAT_W + c.items.reduce((s, it) => s + rowWeight(it), 0);
   if (cats.length && cats.every(c => c.col >= 1 && c.col <= 3)) {
-    const cols = [[], [], []]; cats.forEach(c => cols[c.col - 1].push(c)); return cols;
+    const cols = [[], [], []]; cats.forEach(c => cols[c.col - 1].push(c));
+    /* 기본 배치(양파 1단·계란 2단·쌀 3단)로 들어오면: 양파를 계란 자리로, 계란을 쌀 위로 옮김 */
+    const find = re => { for (const col of cols) { const i = col.findIndex(c => re.test(c.name)); if (i >= 0) return {col, i}; } return null; };
+    const on = find(/^양파/), eg = find(/^계란/), ri = find(/^쌀/);
+    if (on && eg && ri && on.col === cols[0] && eg.col === cols[1] && ri.col === cols[2]) {
+      const onion = on.col.splice(on.i, 1)[0], egg = eg.col.splice(eg.i, 1, onion)[0];
+      ri.col.splice(ri.i, 0, egg);
+    }
+    return cols;
   }
   const total = cats.reduce((s, c) => s + h(c), 0), limit = total / 3;
   cats = cats.flatMap(c => {
@@ -669,25 +674,20 @@ function renderGrid(items, a4){
       <div class="pt-cat"><i></i>${esc(c.name)}</div>
       ${c.items.map((it, k) => `<div class="pt-row${k % 2 ? ' alt' : ''}"><span class="n">${nameHtml(it)}</span><span class="u">${esc(it.unit)}</span>${priceCell(it)}${chgSpan(it)}</div>`).join('')}`).join('')}
     </div>`).join('');
-  const tels = INFO.tels.map((n, i) => `<div class="pt-tel"><i>☎</i>${INFO.telLabels[i] ? `<em>${esc(INFO.telLabels[i])}</em>` : ''}${esc(n)}</div>`).join('');
-  const notes = INFO.notes.map((t, i) => `<div class="pt-card"><i>${i + 1}</i><div>${esc(t)}</div></div>`).join('');
+  const notes = INFO.notes.map((t, i) => `<div class="pt-card"><i>${String(i + 1).padStart(2, '0')}</i><div>${esc(t)}</div></div>`).join('');
   return `<div class="page pt${chg ? ' wchg' : ''}${a4 ? ' a4' : ''}" style="${gridVars(items, chg)}">
     <div class="pt-head">
-      <div class="pt-art"><img src="${ART_PRODUCE}" alt=""></div>
-      <div class="pt-brand"><img src="${LOGO}" alt="KM"><div><small>${esc(INFO.kicker)}</small><b>${esc(INFO.brand)}</b><span>${esc(INFO.tagline)}</span></div></div>
-      <div class="pt-pill">${esc(INFO.pill)}</div>
+      <div class="pt-brand"><div class="pt-logo"><img src="${LOGO}" alt="KM"></div><div><b>${esc(INFO.brand)}</b><small>식자재 파트너 · KITCHEN MATE</small></div><em>PRICE LIST</em></div>
+      <div class="pt-kick">DAILY PRICE LIST</div>
+      <div class="pt-title">${esc(INFO.brand)} <em>납품 단가표</em></div>
+      <div class="pt-sub">${esc(INFO.tagline)}</div>
+      <div class="pt-date"><small>단가 기준</small><b>${esc(plainDate())}</b></div>
     </div>
-    <div class="pt-contact">
-      <div class="pt-order">☎ 주문 / 문의</div>${tels}
-      <div class="pt-where"><b>${esc(INFO.market)}</b>${esc(INFO.stall)}</div>
-    </div>
-    <div class="pt-title"><i>✦</i>${esc(INFO.brand)} 납품 단가표<i>✦</i></div>
-    <div class="pt-info"><span>단가 기준<b>${esc(plainDate())}</b></span><span>발주 마감<b>${esc(INFO.cutoff)}</b></span><span>배송<b>${esc(INFO.days)}</b></span></div>
+    <div class="pt-info"><span>발주 마감<b>${esc(INFO.cutoff)}</b></span><span>배송<b>${esc(INFO.days)}</b></span><span>납품처<b>${esc(INFO.market)}</b></span></div>
     <div class="pt-grid">${colHtml}</div>
-    <div class="pt-foot"><span>${chg ? `등락: ${esc(basisLabel())} 대비 &nbsp;<b class="u">▲ 상승</b> &nbsp;<b class="d">▼ 하락</b>` : ''}</span><span>※ 가격 및 규격은 시장 상황에 따라 변경될 수 있습니다. 자세한 문의는 위 연락처로 전화해 주세요.</span></div>
-    <div class="pt-notice"><h3>거래 및<br>납품 안내사항</h3>${notes}</div>${a4 ? '<div class="pt-fill"></div>' : ''}
-    <img class="pt-farm" src="${ART_FARM}" alt="">
-    <div class="pt-bottom"><b>${esc(INFO.brand)}</b><span>${esc(INFO.tagline)}</span><em>${esc(INFO.address)}</em></div>
+    <div class="pt-foot"><span>${chg ? `등락: ${esc(basisLabel())} 대비 &nbsp;<b class="u">▲ 상승</b> &nbsp;<b class="d">▼ 하락</b>` : ''}</span><span>※ 가격 및 규격은 시장 상황에 따라 변경될 수 있습니다.</span></div>
+    <div class="pt-notice"><h3><i>안내</i>거래 및 납품 안내사항</h3><div class="pt-cards">${notes}</div></div>${a4 ? '<div class="pt-fill"></div>' : ''}
+    <div class="pt-bottom"><div><small>주문 및 배송 문의</small><b>${INFO.tels.map(esc).join('<i>|</i>')}</b></div><div class="w"><strong>${esc(INFO.market)}</strong>${esc(INFO.stall)}</div></div>
   </div>`;
 }
 
@@ -1051,7 +1051,7 @@ function fitA4(pg){
   const H = 1414, fill = pg.querySelector('.pt-fill');
   const set = (rh, k) => { pg.style.setProperty('--rh', rh + 'px'); pg.style.setProperty('--k', k); };
   const over = () => { fill.style.display = 'none'; pg.style.height = 'auto'; const h = pg.offsetHeight; pg.style.height = ''; fill.style.display = ''; return h - H; };
-  const steps = [['', 27, 1], ['nofarm', 27, 1], ['nofarm nonotice', 26, 1], ['nofarm nonotice', 24, .94], ['nofarm nonotice', 22, .88], ['nofarm nonotice', 20, .82], ['nofarm nonotice', 18, .76]];
+  const steps = [['', 27, 1], ['nonotice', 26, 1], ['nonotice', 24, .94], ['nonotice', 22, .88], ['nonotice', 20, .82], ['nonotice', 18, .76]];
   let pick = steps[steps.length - 1];
   for (const st of steps){ pg.classList.remove('nofarm', 'nonotice'); st[0] && pg.classList.add(...st[0].split(' ')); set(st[1], st[2]); if (over() <= 0){ pick = st; break; } }
   if (over() > 0) return;
