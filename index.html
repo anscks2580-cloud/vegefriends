@@ -94,6 +94,14 @@ table.et{width:100%;border-collapse:collapse;font-size:13px}
 .et .prev{font-size:11px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--fg);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.2)}
 
+/* 거래처용 보기 화면 */
+#viewer{display:none}
+body.viewmode{background:#f3f6f2;margin:0}
+body.viewmode .wrap,body.viewmode .toast{display:none}
+body.viewmode #viewer{display:block;width:1000px;margin:0 auto}
+body.viewmode #viewer .page{box-shadow:none}
+.vmsg{padding:120px 20px;text-align:center;font-size:30px;line-height:1.6;color:#44524a}
+
 /* ================= 출력물 공통 ================= */
 .page{color:#2b2a22;font-family:'Pretendard','Malgun Gothic',sans-serif;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.08)}
 
@@ -219,6 +227,7 @@ table.dt{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed
 </style>
 </head>
 <body>
+<div id="viewer"></div>
 <div class="wrap">
   <header class="top">
     <h1>키친메이트 단가표 생성기</h1>
@@ -472,8 +481,14 @@ table.dt{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed
 <script>
 /* ===== 고정 정보 (바뀌면 여기만 고치면 됩니다) ===== */
 /* 거래처용 단가표 사이트 QR */
-const SITE_URL = 'https://market247.duckdns.org:8444/';
-const QR_SITE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXQAAAF0AQMAAAAJrVAQAAAABlBMVEUPOyr///9N8evFAAABpUlEQVR42u2cWQ7DIAxErV6A+9+SG9AF8MKW5Ld6qKqS6H1ZIzPj0Ep5tLLAwwc+i675Yb01IL/k2YL/b15Mcj/ZqHjCQ7umnvCTfrK7SOV78/lOpd5GgHrCn/TzaTNfzZSiWkI/8Hf1091OVdFKYNQTfu9/tPmUsHnhf+AP+hl60fwhf8Fv9RPjvHqe9p2GvE894S/yu2qmXjQ7JHU7o57wU//pmtEnrQt5CWX0A7/Wj4knhW6j3cmZauoJP/nnaVTYrn1rSugHftN/JMyf2/7lRKUTRfQDv8zv2m3MMPf5oZcZ+oFfzp8tvKcSWlBf3WlTT/hNfi8htttpkDBLpJ7wC/00n+PGic1F90ZE/4E/5y87KpYsv082iXrCr/1zW24E5KNZT/fUE37lf9Q8S5j/BIPN/gW/98/e8ISNjP0L/vb7d3sRL+IjGPNn+OvzP05Ci/OH6Af+xvlDH8fGuTT6gT+efx4GQcYl9AN/Sz86/xmERH6Hv/79hXuLYW/hLdRTT/ij/xEJx1ZjhEc/8OffX/jYZRIyR0094ffzH/5fAv4Z/wY0F1e5Cc65vAAAAABJRU5ErkJggg==';
+const SITE_URL = 'https://anscks2580-cloud.github.io/vegefriends/?v=1';
+const QR_SITE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAAGkAQMAAABEgsN2AAAABlBMVEUPOyr///9N8evFAAACBUlEQVR42u2cQW7DMAwEiX5A//+lfuAmtWQu5eQSZNXLGEEauJ6LsKDIFek4Prh6QEF9mepxXY8bzz/t+a33H3fKY/0nPrmgoN5eKeD549Th87sdpzKLzjs6hPLosOePU2mnCEdUnD/kMdYQyqvDFOSfJq8dGR1CbY6HYztuh2aM6BBqX34onyE//Rf5IZRTh0tsfPehXoYy6rDaOCnOGQxLYByPsYZQrvxwZIOXVTh9m2HdyDPoEMqlwyZ6a2knhvrYaeCwhlCG/HC6ham6GRjV3E7FokMoR37YM1Fc7qQ+Zb9Gh1CmOiV33naog531S1MjkTWE8uzLt+1YJarixLeBcsfDF307PUrJPDTJGkJ9X4fp0mQlUiuUpesGHUL59uWIF4Ks+SHnelDe82VR49XPUM5W8A+htuSHKstaHWuFgm8D5dRhZMfX2gcba3hEh1CmOiUP8jQSqq3ddHSFNYSy1CnpyUgf7Cq/dBdZQyhbnRJlQO9+5CeeNmsI5eq3KQ2Ht1mAy0VkX4Zyx0Ptei2HfbUVBx1Cufux9RQvU8d0sKmXofzzKTKdt4bKrgPOrCGUd15PNt/QdLEKkjWEMs8v3xqwy7Ae+SHULh1qD/bSFku9DLU1Hi4vdpieNnOjUJve96X9h7e3OjA3CrXnfQ7a9VpOmbsODrCGUE7/kLeSQv0P9QtIWaHkhWbUhgAAAABJRU5ErkJggg==';
+/* 거래처용 단가표 게시(파이어베이스) */
+const FB_PROJECT = 'kitchenmate-price-t4vyc';
+const FB_NAME = p => `projects/${FB_PROJECT}/databases/(default)/documents/${p}`;
+const FB_URL = 'https://firestore.googleapis.com/v1/';
+const VIEWMODE = new URLSearchParams(location.search).has('v');
+let VIEW = null;
 const INFO = {
   brand: '키친메이트',
   kicker: '농산물 · 식자재 전문 납품',
@@ -726,7 +741,7 @@ function renderDetail(items){
   </div>`).join('');
 }
 
-function basisLabel(){ return (S.hasPrev && S.basis === 'excel') ? '엑셀 직전단가' : confirmedBase().label; }
+function basisLabel(){ if (VIEW) return VIEW.b; return (S.hasPrev && S.basis === 'excel') ? '엑셀 직전단가' : confirmedBase().label; }
 function renderBasisSelect(){
   const opts = [`<option value="saved">마지막 확정본: ${esc(confirmedBase().label)}</option>`];
   if (S.hasPrev) opts.unshift('<option value="excel">엑셀의 직전 단가 열</option>');
@@ -925,8 +940,44 @@ $('confirmBtn').onclick = () => {
   S.raw = S.raw.filter(it => String(it.name).trim()).map(it => Object.assign({}, it, {orig: String(it.priceRaw)}));
   S.source = 'confirmed'; saveDraft();
   renderHistory(); renderBasisSelect(); render();
-  toast(`${rec.label} 단가로 확정했습니다.` + (base === '확정본 없음' ? ' 다음 단가표부터 등락이 표시됩니다.' : ` 등락은 ${base} 단가와 비교됩니다.`));
+  const msg = `${rec.label} 단가로 확정했습니다.` + (base === '확정본 없음' ? ' 다음 단가표부터 등락이 표시됩니다.' : ` 등락은 ${base} 단가와 비교됩니다.`);
+  toast(msg);
+  /* 목록 맨 위(공용) 단가표만 QR 단가표로 게시 */
+  if (S.mode === 'grid' && docs.keys().next().value === active) publishSheet(items, base).then(r => {
+    toast(r === 'ok' ? `${rec.label} 단가로 확정하고, QR 단가표에도 올렸습니다.` : r === 'nokey' ? msg + ' (이 컴퓨터에 게시 열쇠가 없어 QR 단가표에는 올리지 않았습니다.)' : msg + ' (QR 단가표에 올리지 못했습니다. 인터넷 연결을 확인하고 다시 확정해 주세요.)');
+  });
 };
+async function publishSheet(items, base){
+  const key = store.get('km.pubkey', '');
+  if (!key) return 'nokey';
+  const json = JSON.stringify({d: S.dateLabel, b: base, c: S.showChg, x: items.map(i => [i.col || 0, i.cat, i.name, i.unit, i.price, i.state || '', i.change || 0, i.note || ''])});
+  const t = [{fieldPath: 't', setToServerValue: 'REQUEST_TIME'}];
+  try{
+    const r = await fetch(FB_URL + FB_NAME('').replace(/\/$/, '') + ':commit', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({writes: [
+      {update: {name: FB_NAME('gate/last'), fields: {key: {stringValue: key}}}, updateTransforms: t},
+      {update: {name: FB_NAME('price/public'), fields: {json: {stringValue: json}}}, updateTransforms: t}]})});
+    return r.ok ? 'ok' : 'fail';
+  }catch(e){ return 'fail'; }
+}
+/* 게시 열쇠 등록: 주소 끝에 #pubkey=... 를 붙여 한 번 열면 이 컴퓨터에 저장됨 */
+function takePubKey(){ const m = location.hash.match(/^#pubkey=([\w-]{16,})$/); if (!m) return; store.set('km.pubkey', m[1]); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => toast('게시 열쇠를 이 컴퓨터에 등록했습니다. 이제 확정하면 QR 단가표에 올라갑니다.'), 300); }
+takePubKey(); addEventListener('hashchange', takePubKey);
+/* 거래처용 보기 화면 (?v=1) */
+async function startView(){
+  document.querySelector('meta[name=viewport]')?.setAttribute('content', 'width=1000');
+  document.body.classList.add('viewmode');
+  const box = $('viewer');
+  try{
+    const r = await fetch(FB_URL + FB_NAME('price/public'), {cache: 'no-store'});
+    if (!r.ok) throw 0;
+    const j = JSON.parse((await r.json()).fields.json.stringValue);
+    VIEW = {b: j.b}; S.showChg = !!j.c; S.dateLabel = j.d; S.mode = 'grid';
+    const items = j.x.map(a => ({col: a[0], cat: a[1], name: a[2], unit: a[3], price: a[4], state: a[5], change: a[6], note: a[7]}));
+    if (document.fonts?.ready) await Promise.race([document.fonts.ready, new Promise(ok => setTimeout(ok, 1500))]);
+    box.innerHTML = renderGrid(items);
+    document.title = `키친메이트 납품 단가표 · ${plainDate()}`;
+  }catch(e){ box.innerHTML = '<p class="vmsg">아직 올라온 단가표가 없습니다.<br>잠시 후 다시 열어 주세요.</p>'; }
+}
 
 /* ===== 편집표 ===== */
 function renderEditor(items){
@@ -1130,9 +1181,12 @@ $('bmLink').setAttribute('href', $('bmLink').getAttribute('href').replace('SITE_
 addEventListener('hashchange', () => { const j = readHashData(); if (j) useSiteData(j); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try{ S.skipEditor = true; render(); }catch(e){ fit(); } });
 
-loadDocs();
-{ const choice = store.get(selectionKey, null); activate(docs.has(choice) ? choice : docs.keys().next().value); }
-{ const j = readHashData(); if (j) useSiteData(j); }
+if (VIEWMODE) startView();
+else {
+  loadDocs();
+  { const choice = store.get(selectionKey, null); activate(docs.has(choice) ? choice : docs.keys().next().value); }
+  { const j = readHashData(); if (j) useSiteData(j); }
+}
 </script>
 </body>
 </html>
