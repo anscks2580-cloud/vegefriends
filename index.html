@@ -123,8 +123,8 @@ table.et{width:100%;border-collapse:collapse;font-size:13px}
 .pt-info b{margin-left:8px;color:#2b2a22;font-weight:700}
 .pt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;align-items:start}
 .pt-col{border:1px solid #d6ceb6;border-radius:4px;background:#fff;overflow:hidden}
-.pt-th,.pt-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 76px}
-.pt.wchg .pt-th,.pt.wchg .pt-row{grid-template-columns:minmax(0,1fr) 72px 68px 48px}
+.pt-th,.pt-row{display:grid;grid-template-columns:minmax(0,1fr) 84px var(--pw,76px)}
+.pt.wchg .pt-th,.pt.wchg .pt-row{grid-template-columns:minmax(0,1fr) var(--uw,72px) var(--pw,68px) var(--cw,48px)}
 .pt-th{background:var(--g);color:#fff;font-size:13.5px;font-weight:700;height:38px;align-items:center;text-align:center;letter-spacing:0}
 .pt-th span+span{border-left:1px solid rgba(255,255,255,.18)}
 .pt-th span{display:flex;align-items:center;justify-content:center;height:100%}
@@ -153,6 +153,40 @@ table.et{width:100%;border-collapse:collapse;font-size:13px}
 .pt-bottom b{font-size:24px;font-weight:800;letter-spacing:-.02em}
 .pt-bottom span{font-size:13.5px;opacity:.85}
 .pt-bottom em{margin-left:auto;font-style:normal;font-size:13.5px;opacity:.9}
+
+/* ================= 공용 단가표 A4 인쇄용 (1000 x 1414, 한 장에 꽉 차게) ================= */
+.pt.a4{height:1414px;padding:18px 20px 16px;display:flex;flex-direction:column;--rh:30px;--k:1}
+.pt.a4 .pt-head{height:112px;flex:none}
+.pt.a4 .pt-brand img{width:66px}
+.pt.a4 .pt-brand b{font-size:36px;margin:1px 0 3px}
+.pt.a4 .pt-brand small{font-size:12px} .pt.a4 .pt-brand span{font-size:14px}
+.pt.a4 .pt-art{width:360px} .pt.a4 .pt-pill{top:12px;padding:5px 14px;font-size:12px}
+.pt.a4 .pt-contact{margin-top:8px;padding:7px 12px;flex:none}
+.pt.a4 .pt-order{padding:8px 22px;font-size:16px}
+.pt.a4 .pt-tel{font-size:16px;padding:4px 18px 4px 4px} .pt.a4 .pt-tel i{width:27px;height:27px}
+.pt.a4 .pt-title{margin:12px 0 8px;font-size:28px;flex:none}
+.pt.a4 .pt-info{padding:6px 20px;font-size:13px;flex:none}
+.pt.a4 .pt-grid{margin-top:8px;gap:10px;flex:none}
+.pt.a4 .pt-th{height:calc(var(--rh) + 2px);font-size:calc(13px * var(--k))}
+.pt.a4 .pt-cat{padding:calc((var(--rh) - 22px) / 2) 10px;font-size:calc(13px * var(--k));line-height:22px}
+.pt.a4 .pt-row{min-height:var(--rh)}
+.pt.a4 .pt-row .n{padding:2px 8px;font-size:calc(14.5px * var(--k));line-height:1.15}
+.pt.a4 .pt-row .n small{font-size:calc(10.5px * var(--k));margin-top:0}
+.pt.a4 .pt-row .u{font-size:calc(12px * var(--k));line-height:1.1}
+.pt.a4 .pt-row .p{font-size:calc(16.5px * var(--k))}
+.pt.a4 .pt-row .p.t{font-size:calc(12px * var(--k))}
+.pt.a4 .pt-row .c{font-size:calc(11px * var(--k))}
+.pt.a4 .pt-foot{margin-top:7px;padding-bottom:0;border-bottom:0;font-size:11.5px;flex:none}
+.pt.a4 .pt-notice{margin-top:10px;padding-top:10px;border-top:1px solid #ddd2b6;gap:8px;grid-template-columns:150px 1fr 1fr;flex:none}
+.pt.a4 .pt-notice h3{font-size:19px;margin-top:2px}
+.pt.a4 .pt-card{padding:7px 12px;font-size:12px;line-height:1.45;gap:9px}
+.pt.a4 .pt-card i{width:20px;height:20px;font-size:11px}
+.pt.a4 .pt-fill{flex:1 1 0;min-height:0}
+.pt.a4 .pt-farm{height:56px;margin-top:10px;flex:none}
+.pt.a4 .pt-bottom{padding:10px 22px;flex:none} .pt.a4 .pt-bottom b{font-size:19px}
+.pt.a4 .pt-bottom span,.pt.a4 .pt-bottom em{font-size:12.5px}
+.pt.a4.nofarm .pt-farm{display:none} .pt.a4.nofarm .pt-bottom{border-radius:12px;margin-top:10px}
+.pt.a4.nonotice .pt-notice{display:none}
 
 /* ================= 거래처 상세 (A4) ================= */
 .dp{--g:#3f6a22;--g2:#f1ecdb;--sub:#6b604a;--rule:#ddd2b6;width:794px;height:1123px;padding:30px 30px 26px;display:flex;flex-direction:column;background:#fffdf7}
@@ -240,7 +274,7 @@ table.dt{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed
       <div class="group">
         <div class="row2">
           <button type="button" class="btn primary" id="pngBtn">이미지 저장</button>
-          <button type="button" class="btn primary" id="pdfBtn">PDF 저장</button>
+          <button type="button" class="btn primary" id="pdfBtn" title="A4 한 장에 꽉 차게 맞춘 인쇄용">PDF 저장 (A4 인쇄용)</button>
         </div>
         <p class="hint">카카오톡으로 보낼 때는 이미지, 출력할 때는 PDF가 편합니다.</p>
         <button type="button" class="btn ghost" id="confirmBtn">이 단가로 확정</button>
@@ -446,7 +480,7 @@ const INFO = {
   delivery: '월~토 배송 / 새벽 3시 이전 주문 당일 배송',
   address: '대전광역시 유성구 노은동로 33(노은동)',
   tels: ['010-5682-8700', '010-9722-8402'],
-  telLabels: ['대표', '부장'],
+  telLabels: [],
   notes: [
     '배송: 월~토 배송, 새벽 3시 이전 주문 시 당일 배송해 드립니다.',
     '농산물 특성상 같은 품목이라도 산지와 선별 등급에 따라 가격 차이가 있습니다. 매장 용도에 맞는 규격으로 맞춰 드립니다.',
@@ -616,7 +650,18 @@ function nameHtml(it){
 }
 const plainDate = () => String(S.dateLabel || '').replace(/\s*기준\s*$/, '');
 
-function renderGrid(items){
+/* 가장 긴 단가·등락 숫자에 맞춰 칸 너비를 정함 (10만 원 이상도 안 잘리게) */
+const textW = (() => { let ctx; return (t, px, wt = 800) => { ctx = ctx || document.createElement('canvas').getContext('2d'); ctx.font = `${wt} ${px}px Pretendard, 'Malgun Gothic', sans-serif`; return ctx.measureText(t).width; }; })();
+function gridVars(items, chg){
+  const nums = items.map(it => it.price).filter(isNum);
+  const pw = Math.max(chg ? 68 : 76, Math.ceil(Math.max(0, ...nums.map(t => textW(t, 16.5)))) + 15);
+  if (!chg) return `--pw:${pw}px`;
+  const cs = items.map(it => it.state === 'up' ? '▲' + won(it.change) : it.state === 'down' ? '▼' + won(it.change) : it.state === 'new' ? 'NEW' : '-');
+  const cw = Math.max(48, Math.ceil(Math.max(0, ...cs.map(t => textW(t, 11)))) + 8);
+  const uw = Math.max(64, 72 - Math.max(0, pw - 68 + cw - 48 - 10));
+  return `--pw:${pw}px;--cw:${cw}px;--uw:${uw}px`;
+}
+function renderGrid(items, a4){
   const cols = layoutColumns(items);
   const chg = S.showChg;
   const th = `<div class="pt-th"><span>품목명</span><span>규격 / 포장</span><span>단가 (원)</span>${chg ? '<span>등락</span>' : ''}</div>`;
@@ -624,9 +669,9 @@ function renderGrid(items){
       <div class="pt-cat"><i></i>${esc(c.name)}</div>
       ${c.items.map((it, k) => `<div class="pt-row${k % 2 ? ' alt' : ''}"><span class="n">${nameHtml(it)}</span><span class="u">${esc(it.unit)}</span>${priceCell(it)}${chgSpan(it)}</div>`).join('')}`).join('')}
     </div>`).join('');
-  const tels = INFO.tels.map((n, i) => `<div class="pt-tel"><i>☎</i><em>${esc(INFO.telLabels[i] || '')}</em>${esc(n)}</div>`).join('');
+  const tels = INFO.tels.map((n, i) => `<div class="pt-tel"><i>☎</i>${INFO.telLabels[i] ? `<em>${esc(INFO.telLabels[i])}</em>` : ''}${esc(n)}</div>`).join('');
   const notes = INFO.notes.map((t, i) => `<div class="pt-card"><i>${i + 1}</i><div>${esc(t)}</div></div>`).join('');
-  return `<div class="page pt${chg ? ' wchg' : ''}">
+  return `<div class="page pt${chg ? ' wchg' : ''}${a4 ? ' a4' : ''}" style="${gridVars(items, chg)}">
     <div class="pt-head">
       <div class="pt-art"><img src="${ART_PRODUCE}" alt=""></div>
       <div class="pt-brand"><img src="${LOGO}" alt="KM"><div><small>${esc(INFO.kicker)}</small><b>${esc(INFO.brand)}</b><span>${esc(INFO.tagline)}</span></div></div>
@@ -640,7 +685,7 @@ function renderGrid(items){
     <div class="pt-info"><span>단가 기준<b>${esc(plainDate())}</b></span><span>발주 마감<b>${esc(INFO.cutoff)}</b></span><span>배송<b>${esc(INFO.days)}</b></span></div>
     <div class="pt-grid">${colHtml}</div>
     <div class="pt-foot"><span>${chg ? `등락: ${esc(basisLabel())} 대비 &nbsp;<b class="u">▲ 상승</b> &nbsp;<b class="d">▼ 하락</b>` : ''}</span><span>※ 가격 및 규격은 시장 상황에 따라 변경될 수 있습니다. 자세한 문의는 위 연락처로 전화해 주세요.</span></div>
-    <div class="pt-notice"><h3>거래 및<br>납품 안내사항</h3>${notes}</div>
+    <div class="pt-notice"><h3>거래 및<br>납품 안내사항</h3>${notes}</div>${a4 ? '<div class="pt-fill"></div>' : ''}
     <img class="pt-farm" src="${ART_FARM}" alt="">
     <div class="pt-bottom"><b>${esc(INFO.brand)}</b><span>${esc(INFO.tagline)}</span><em>${esc(INFO.address)}</em></div>
   </div>`;
@@ -1001,14 +1046,28 @@ $('xlsxBtn').onclick = () => {
 };
 
 /* ===== 저장 (이미지 / PDF) ===== */
-async function capturePages(){
+/* A4 한 장에 꽉 차게: 안내·그림을 넣은 채 맞는지 보고, 넘치면 그림 → 안내 순으로 빼고, 남는 높이는 줄 높이로 나눠 채움 */
+function fitA4(pg){
+  const H = 1414, fill = pg.querySelector('.pt-fill');
+  const set = (rh, k) => { pg.style.setProperty('--rh', rh + 'px'); pg.style.setProperty('--k', k); };
+  const over = () => { fill.style.display = 'none'; pg.style.height = 'auto'; const h = pg.offsetHeight; pg.style.height = ''; fill.style.display = ''; return h - H; };
+  const steps = [['', 27, 1], ['nofarm', 27, 1], ['nofarm nonotice', 26, 1], ['nofarm nonotice', 24, .94], ['nofarm nonotice', 22, .88], ['nofarm nonotice', 20, .82], ['nofarm nonotice', 18, .76]];
+  let pick = steps[steps.length - 1];
+  for (const st of steps){ pg.classList.remove('nofarm', 'nonotice'); st[0] && pg.classList.add(...st[0].split(' ')); set(st[1], st[2]); if (over() <= 0){ pick = st; break; } }
+  if (over() > 0) return;
+  let lo = pick[1], hi = 44;
+  for (let i = 0; i < 12; i++){ const mid = (lo + hi) / 2; set(mid, pick[2]); if (over() <= 0) lo = mid; else hi = mid; }
+  set(Math.floor(lo * 4) / 4, pick[2]);
+}
+async function capturePages(a4){
   const rows = computeItems().filter(it => String(it.name).trim());
   if (!rows.length) throw Error('단가표에 품목이 없습니다.');
-  const markup = S.mode === 'detail' ? renderDetail(rows) : renderGrid(rows);
   if (document.fonts?.ready) await document.fonts.ready;
+  const markup = S.mode === 'detail' ? renderDetail(rows) : renderGrid(rows, a4);
   const cap = document.createElement('div'); $('capture').append(cap); cap.innerHTML = markup;
   const out = [];
   for (const pg of cap.querySelectorAll('.page')){
+    if (pg.classList.contains('a4')) fitA4(pg);
     pg.style.boxShadow = 'none';
     await Promise.all([...pg.querySelectorAll('img')].map(im => im.decode().catch(() => {})));
     out.push({canvas: await html2canvas(pg, {scale: S.mode === 'detail' ? 2.8 : 2.2, backgroundColor: null, logging:false}), w: pg.offsetWidth, h: pg.offsetHeight});
@@ -1030,9 +1089,9 @@ $('pngBtn').onclick = () => withBusy($('pngBtn'), '만드는 중…', async () =
   }
 });
 $('pdfBtn').onclick = () => withBusy($('pdfBtn'), '만드는 중…', async () => {
-  const pages = await capturePages();
+  const pages = await capturePages(true);
   const { jsPDF } = window.jspdf;
-  const mm = p => [210, +(210 * p.h / p.w).toFixed(2)];
+  const mm = p => { const h = 210 * p.h / p.w; return [210, Math.abs(h - 297) < 1 ? 297 : +h.toFixed(2)]; };
   const pdf = new jsPDF({unit:'mm', format: mm(pages[0]), orientation:'portrait'});
   pages.forEach((p, i) => { const [w, h] = mm(p); if (i) pdf.addPage([w, h], 'portrait'); pdf.addImage(p.canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, w, h); });
   await saveFile(baseName() + '.pdf', pdf.output('blob'));
@@ -1045,7 +1104,7 @@ async function saveFile(name, blob){
 
 $('bmLink').setAttribute('href', $('bmLink').getAttribute('href').replace('SITE_ORIGIN', location.origin + location.pathname));
 addEventListener('hashchange', () => { const j = readHashData(); if (j) useSiteData(j); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try{ S.skipEditor = true; render(); }catch(e){ fit(); } });
 
 loadDocs();
 { const choice = store.get(selectionKey, null); activate(docs.has(choice) ? choice : docs.keys().next().value); }
