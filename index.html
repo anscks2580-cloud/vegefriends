@@ -113,7 +113,11 @@ table.et{width:100%;border-collapse:collapse;font-size:13px}
 .pt-title{position:relative;z-index:2;margin-top:6px;font-size:50px;font-weight:800;line-height:1.12;letter-spacing:-.02em}
 .pt-title em{font-style:normal;color:var(--ac2)}
 .pt-sub{position:relative;z-index:2;margin-top:10px;font-size:15.5px;color:rgba(255,255,255,.78)}
-.pt-date{position:absolute;z-index:2;right:36px;bottom:34px;padding:14px 26px 15px;border-radius:16px;background:#fff;color:var(--g);text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.pt-side{position:absolute;z-index:2;right:36px;bottom:30px;display:flex;align-items:stretch;gap:12px}
+.pt-qr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 10px 7px;border-radius:16px;background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.pt-qr img{display:block;width:76px;height:76px}
+.pt-qr small{display:block;margin-top:3px;font-size:10.5px;font-weight:800;color:var(--ac);letter-spacing:0;white-space:nowrap}
+.pt-date{display:flex;flex-direction:column;justify-content:center;padding:14px 26px 15px;border-radius:16px;background:#fff;color:var(--g);text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.2)}
 .pt-date small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--ac)}
 .pt-date b{display:block;margin-top:3px;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .pt-info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 28px 0}
@@ -163,7 +167,9 @@ table.et{width:100%;border-collapse:collapse;font-size:13px}
 .pt.a4 .pt-kick{display:none}
 .pt.a4 .pt-title{margin-top:10px;font-size:34px}
 .pt.a4 .pt-sub{margin-top:4px;font-size:13px}
-.pt.a4 .pt-date{right:30px;bottom:16px;padding:9px 20px 10px;border-radius:12px} .pt.a4 .pt-date b{font-size:24px}
+.pt.a4 .pt-side{right:30px;bottom:12px;gap:10px}
+.pt.a4 .pt-qr{padding:6px 7px 4px;border-radius:12px} .pt.a4 .pt-qr img{width:58px;height:58px} .pt.a4 .pt-qr small{font-size:9px;margin-top:2px}
+.pt.a4 .pt-date{padding:9px 20px 10px;border-radius:12px} .pt.a4 .pt-date b{font-size:24px}
 .pt.a4 .pt-info{flex:none;margin:10px 20px 0;gap:10px} .pt.a4 .pt-info span{padding:6px 14px} .pt.a4 .pt-info b{font-size:13.5px}
 .pt.a4 .pt-grid{flex:none;margin:8px 20px 0;gap:10px}
 .pt.a4 .pt-th{height:calc(var(--rh) + 2px);font-size:calc(13px * var(--k))}
@@ -465,6 +471,9 @@ table.dt{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed
 </script>
 <script>
 /* ===== 고정 정보 (바뀌면 여기만 고치면 됩니다) ===== */
+/* 거래처용 단가표 사이트 QR */
+const SITE_URL = 'https://market247.duckdns.org:8444/';
+const QR_SITE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXQAAAF0AQMAAAAJrVAQAAAABlBMVEUPOyr///9N8evFAAABpUlEQVR42u2cWQ7DIAxErV6A+9+SG9AF8MKW5Ld6qKqS6H1ZIzPj0Ep5tLLAwwc+i675Yb01IL/k2YL/b15Mcj/ZqHjCQ7umnvCTfrK7SOV78/lOpd5GgHrCn/TzaTNfzZSiWkI/8Hf1091OVdFKYNQTfu9/tPmUsHnhf+AP+hl60fwhf8Fv9RPjvHqe9p2GvE894S/yu2qmXjQ7JHU7o57wU//pmtEnrQt5CWX0A7/Wj4knhW6j3cmZauoJP/nnaVTYrn1rSugHftN/JMyf2/7lRKUTRfQDv8zv2m3MMPf5oZcZ+oFfzp8tvKcSWlBf3WlTT/hNfi8htttpkDBLpJ7wC/00n+PGic1F90ZE/4E/5y87KpYsv082iXrCr/1zW24E5KNZT/fUE37lf9Q8S5j/BIPN/gW/98/e8ISNjP0L/vb7d3sRL+IjGPNn+OvzP05Ci/OH6Af+xvlDH8fGuTT6gT+efx4GQcYl9AN/Sz86/xmERH6Hv/79hXuLYW/hLdRTT/ij/xEJx1ZjhEc/8OffX/jYZRIyR0094ffzH/5fAv4Z/wY0F1e5Cc65vAAAAABJRU5ErkJggg==';
 const INFO = {
   brand: '키친메이트',
   kicker: '농산물 · 식자재 전문 납품',
@@ -681,7 +690,7 @@ function renderGrid(items, a4){
       <div class="pt-kick">DAILY PRICE LIST</div>
       <div class="pt-title">${esc(INFO.brand)} <em>납품 단가표</em></div>
       <div class="pt-sub">${esc(INFO.tagline)}</div>
-      <div class="pt-date"><small>단가 기준</small><b>${esc(plainDate())}</b></div>
+      <div class="pt-side"><div class="pt-qr"><img src="${QR_SITE}" alt="단가표 사이트 QR"><small>사이트 단가표 보기</small></div><div class="pt-date"><small>단가 기준</small><b>${esc(plainDate())}</b></div></div>
     </div>
     <div class="pt-info"><span>발주 마감<b>${esc(INFO.cutoff)}</b></span><span>배송<b>${esc(INFO.days)}</b></span><span>납품처<b>${esc(INFO.market)}</b></span></div>
     <div class="pt-grid">${colHtml}</div>
@@ -810,6 +819,21 @@ function loadDocs(){
       docs.set(d.id, d);
     }
     docs.forEach(persist);
+  }
+  /* 2026-12-16 목록 정리(한 번만): 공용 단가표를 맨 위로, 달빛 전용 단가표만 남기고 나머지는 목록에서 뺌. 저장된 내용 자체는 지우지 않음 */
+  if (!store.get('km.tidy.1216', 0) && docs.size > 1) {
+    const all = [...docs.values()], isMoon = d => /달빛/.test(d.title);
+    const day = d => { const m = String(d.state.dateLabel || '').match(/(\d+)\s*월\s*(\d+)/); return m ? +m[1] * 100 + +m[2] : 0; };
+    const last = d => Math.max(0, ...(d.history || []).map(h => h.at || 0));
+    const best = (list, re) => list.slice().sort((a, b) => day(b) - day(a) || last(b) - last(a) || re.test(b.title) - re.test(a.title))[0];
+    const pub = best(all.filter(d => !isMoon(d) && (d.state.raw || []).length), /공용\s*단가표$/);
+    const moon = best(all.filter(d => isMoon(d) && /전용/.test(d.title)), /전용/) || best(all.filter(isMoon), /전용/);
+    const keep = [pub, moon].filter(Boolean);
+    if (pub) {
+      store.set('km.tidy.1216.removed', all.filter(d => !keep.includes(d)).map(d => ({id: d.id, title: d.title})));
+      docs.clear(); keep.forEach(d => docs.set(d.id, d)); saveIndex();
+    }
+    store.set('km.tidy.1216', 1);
   }
   if (!docs.size) { const d = emptyDoc('새 단가표'); docs.set(d.id, d); persist(d); }
 }
